@@ -6,11 +6,11 @@ MYSTERY MATCH is a campus-exclusive social discovery concept built around pseudo
 
 - **Landing experience** — editorial identity system, custom dossier hero, protocol, archive, network feature index and privacy principles.
 - **Pseudonymous onboarding** — alias, personality vibe, interests and connection intentions. Optional romantic discovery has a frontend 18+ confirmation gate; this is not age verification.
-- **Signal Map** — abstract constellation interface for exploring fictional profiles. It does not use or expose physical location.
+- **Signal Map** — filterable, sortable abstract constellation with linked nodes, profile dossiers and explainable demo-fit details. It does not use or expose physical location.
 - **Compatibility Radar** — transparent heuristic recommendations with fictional demo profiles.
 - **Match Lab** — scenario-based answers that influence the demo recommendation order.
-- **11:11 Transmission** — daily-question ritual with a local-only response preview.
-- **Mystery Missions** — playful prompts and side-quest concepts.
+- **11:11 Transmission** — rotating prompt archive, local anonymous-response preview and a private in-session transmission log.
+- **Mystery Missions** — staged co-op mission walkthroughs with team roles, choices, progress and a local completion state. No second student is connected.
 - **Confession Observatory** — local anonymous-note wall and reaction preview.
 - **Campus Pulse** — illustrative, non-live community activity cards.
 - **Blind Link** — guided anonymous introduction walkthrough.
@@ -19,7 +19,7 @@ MYSTERY MATCH is a campus-exclusive social discovery concept built around pseudo
 
 ## Demo limitations
 
-This repository currently contains a frontend prototype. It does not provide real student accounts, campus verification, live matching, real messaging, real-time transmissions, or a production moderation service. Demo profiles and Campus Pulse numbers are fictional placeholders. Some interactions are stored only in browser state/local storage. Do not use the demo to collect real student personal information.
+This repository currently contains a frontend prototype. It does not provide real student accounts, campus verification, live matching, real messaging, real-time transmissions, or a production moderation service. Demo profiles and Campus Pulse numbers are fictional placeholders. Some interactions are stored only in browser state/local storage or the current page session. The two-player mission and anonymous transmission experiences are simulations, not multiplayer or shared campus broadcasts. Do not use the demo to collect real student personal information.
 
 ## Product principles
 
