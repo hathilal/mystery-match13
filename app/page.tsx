@@ -40,16 +40,18 @@ export default function Home() {
           <div className="hero-cta-row"><button className="signal-primary" onClick={enter}>ENTER THE EXPERIMENT <ArrowDownRight size={18}/></button><span>01—04 / READ THE RULES</span></div>
           <div className="hero-footnote"><Binary size={15}/> YOUR FACE IS NOT YOUR INTRODUCTION.</div>
         </div>
-        <div className="scanner-stage">
-          <div className="scanner-label label-a">LIVE SCAN <b>●</b></div><div className="scanner-label label-b">CAMPUS / ENCRYPTED</div>
-          <div className="scanner-ring ring-outer"/><div className="scanner-ring ring-mid"/><div className="scanner-ring ring-inner"/>
-          <div className="scanner-cross cross-h"/><div className="scanner-cross cross-v"/>
-          <div className="scanner-core"><div className="core-mask"><span>?</span></div><div className="core-caption">IDENTITY<br/>NOT FOUND</div></div>
-          <div className="scan-beam"/>
-          <div className="scan-chip chip-one"><AudioLines size={15}/><span>WAVELENGTH<br/><b>UNCLASSIFIED</b></span></div>
-          <div className="scan-chip chip-two"><Fingerprint size={15}/><span>PERSONA<br/><b>SEALED</b></span></div>
-          <div className="scan-coordinate">31° / 76°<br/>SOMEWHERE ON CAMPUS</div>
-          <div className="scanner-stamp">NOT A<br/>DATING<br/>APP<span>↗</span></div>
+        <div className="scanner-stage editorial-stage">
+          <div className="editorial-stage-top"><span>FIELD NOTES / MM—001</span><span>PRIVATE CIRCULATION</span></div>
+          <div className="editorial-paper paper-back"><span>THE CAMPUS<br/>IS FULL OF<br/>UNWRITTEN<br/>STORIES.</span><i>01—04</i></div>
+          <div className="editorial-paper paper-front">
+            <div className="editorial-card-head"><span>SUBJECT FILE</span><b>NO. 014</b></div>
+            <div className="editorial-portrait"><div className="portrait-disc"/><div className="portrait-cutout">?</div><span>IDENTITY<br/>WITHHELD</span></div>
+            <div className="editorial-card-foot"><div><small>KNOWN AS</small><strong>Velvet<br/>Comet</strong></div><div><small>LAST SEEN</small><b>NEAR THE<br/>LIBRARY</b></div></div>
+            <div className="editorial-card-stamp">UN<br/>KNOWN</div>
+          </div>
+          <div className="editorial-note"><span>CLUE / 01</span><b>Has a playlist for a moment that hasn't happened yet.</b><i>↗</i></div>
+          <div className="editorial-side-index">NOT A PROFILE.<br/>A FIRST IMPRESSION.</div>
+          <div className="editorial-stage-bottom"><span>FIG. 01 — ANONYMOUS BY DESIGN</span><span>31° / 76°</span></div>
         </div>
       </div>
       <div className="hero-bottomline"><span>SCROLL TO DECODE <ArrowDownRight size={13}/></span><span>CONNECTIONS WITHOUT THE PERFORMANCE.</span><span>MM—001</span></div>
