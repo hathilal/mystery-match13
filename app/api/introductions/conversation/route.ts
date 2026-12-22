@@ -28,11 +28,11 @@ export async function GET(request:Request){
  if(!pair||pair.status!=="mutual"||new Date(pair.expires_at).getTime()<=Date.now())return NextResponse.json({error:"This conversation is no longer available."},{status:404});
  const {data:block}=await ctx.admin.from("blind_intro_blocks").select("id").eq("pair_id",pairId).limit(1).maybeSingle();
  if(block)return NextResponse.json({error:"This conversation has been closed."},{status:403});
- const {data:messages,error}=await ctx.admin.from("blind_intro_messages").select("id,sender_alias,body,created_at").eq("pair_id",pairId).order("created_at",{ascending:true}).limit(150);
+ const {data:messages,error}=await ctx.admin.from("blind_intro_messages").select("id,sender_id,sender_alias,body,created_at").eq("pair_id",pairId).order("created_at",{ascending:true}).limit(150);
  if(error)return NextResponse.json({error:"Could not load messages."},{status:500});
  const isA=pair.user_a===ctx.userId,otherRevealed=isA?pair.reveal_b:pair.reveal_a;
  const otherLabel=isA?pair.reveal_label_b:pair.reveal_label_a;
- return NextResponse.json({messages:messages||[],partnerAlias:isA?pair.alias_b:pair.alias_a,revealByMe:isA?pair.reveal_a:pair.reveal_b,revealByPartner:otherRevealed,revealedLabel:pair.reveal_a&&pair.reveal_b?otherLabel:null,expiresAt:pair.expires_at});
+ return NextResponse.json({messages:(messages||[]).map((m:any)=>({id:m.id,sender_alias:m.sender_alias,body:m.body,created_at:m.created_at,is_mine:m.sender_id===ctx.userId})),partnerAlias:isA?pair.alias_b:pair.alias_a,revealByMe:isA?pair.reveal_a:pair.reveal_b,revealByPartner:otherRevealed,revealedLabel:pair.reveal_a&&pair.reveal_b?otherLabel:null,expiresAt:pair.expires_at});
 }
 export async function POST(request:Request){
  const ctx=await context();if("error" in ctx)return NextResponse.json({error:ctx.error},{status:ctx.status});
@@ -43,9 +43,9 @@ export async function POST(request:Request){
  if(action==="send"){
   const message=typeof body.message==="string"?body.message.trim():"";
   if(!message||message.length>1200)return NextResponse.json({error:"Messages must be 1–1,200 characters."},{status:400});
-  const {data,error}=await ctx.admin.from("blind_intro_messages").insert({pair_id:pairId,sender_id:ctx.userId,sender_alias:ctx.profile.alias,body:message}).select("id,sender_alias,body,created_at").single();
+  const {data,error}=await ctx.admin.from("blind_intro_messages").insert({pair_id:pairId,sender_id:ctx.userId,sender_alias:ctx.profile.alias,body:message}).select("id,sender_id,sender_alias,body,created_at").single();
   if(error)return NextResponse.json({error:error.message.includes("Message limit")||error.message.includes("wait")?error.message:"Message could not be sent."},{status:429});
-  return NextResponse.json({message:data},{status:201});
+  return NextResponse.json({message:{id:data.id,sender_alias:data.sender_alias,body:data.body,created_at:data.created_at,is_mine:true}},{status:201});
  }
  if(action==="report"){
   const messageId=typeof body.messageId==="string"?body.messageId:"",reason=typeof body.reason==="string"?body.reason:"other";
