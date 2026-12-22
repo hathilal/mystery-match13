@@ -57,6 +57,8 @@ export async function POST(request:Request){
   return NextResponse.json({ok:true});
  }
  if(action==="block"){
+  const {error:blockError}=await ctx.admin.from("blind_intro_user_blocks").upsert({blocker_id:ctx.userId,blocked_id:partnerId},{onConflict:"blocker_id,blocked_id"});
+  if(blockError)return NextResponse.json({error:"Could not save this block."},{status:500});
   const {error}=await ctx.admin.from("blind_intro_blocks").insert({pair_id:pairId,blocker_id:ctx.userId,blocked_id:partnerId});
   await ctx.admin.from("blind_intro_pairs").update({status:"closed"}).eq("id",pairId);
   if(error&&error.code!=="23505")return NextResponse.json({error:"Could not close this conversation."},{status:500});
