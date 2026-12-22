@@ -128,7 +128,7 @@ export default function Space(){
   const selectedPerson=PEOPLE.find(p=>p.id===selectedSignal)??PEOPLE[0];
   const revealPerson=PEOPLE.find(p=>p.id===revealPersonId)??PEOPLE[0];
   const submitConfession=()=>{
-    const clean=confession.trim().replace(/\\s+/g," ");
+    const clean=confession.trim().replace(/\s+/g," ");
     if(!clean)return;
     setConfessions(old=>[{id:"LOCAL-"+String(old.length+1),text:clean,tag:"YOUR LOCAL NOTE",replies:0},...old]);
     setConfession("");
