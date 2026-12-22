@@ -16,10 +16,13 @@ MYSTERY MATCH is a story-led campus social discovery product. Students create ps
 
 ## Backend foundation added
 
-- SQL schema and RLS policies: `supabase/migrations/202612220001_story_matching.sql`\n- Anonymous room schema and rate guard: `supabase/migrations/202612220002_anonymous_rooms.sql`
+- SQL schema and RLS policies: `supabase/migrations/202612220001_story_matching.sql`
+- Anonymous room schema and rate guard: `supabase/migrations/202612220002_anonymous_rooms.sql`
 - Blind introduction schema and campus matching function: `supabase/migrations/202612220003_blind_introductions.sql`
 - Private conversation, reporting, blocking and mutual reveal schema: `supabase/migrations/202612220004_blind_conversations.sql`
-- Private conversation API: `app/api/introductions/conversation/route.ts`\n- Room API: `app/api/rooms/messages/route.ts` and `app/api/rooms/report/route.ts`\n- Listening Room UI: `/listening-room`
+- Private conversation API: `app/api/introductions/conversation/route.ts`
+- Room API: `app/api/rooms/messages/route.ts` and `app/api/rooms/report/route.ts`
+- Listening Room UI: `/listening-room`
 - Blind introduction UI and API: `/unknown-table` and `/api/introductions`
 - Campus email OTP endpoints: `app/api/verification/start/route.ts` and `app/api/verification/confirm/route.ts`
 - Verification UI: `/verify`
@@ -56,7 +59,8 @@ Never expose the service-role or OpenAI key through a `NEXT_PUBLIC_` variable.
 - The institution's real approved email domain is not configured in this repository; an administrator must add it.
 - Email OTP verifies mailbox control, not enrollment. Institution SSO or an approved enrollment check is still needed for stronger student verification.
 - The current analysis endpoint runs when a user requests it. A scheduled queue/worker should automatically process newly eligible stories, deduplicate by story version and apply quotas.
-- The Listening Room and Unknown Table migrations have to be applied to Supabase and the service environment configured before these experiences work. The current UI polls for new messages every five seconds; it is not a WebSocket realtime feed. Reports are stored, but a staffed moderation queue, response SLAs, audit tooling, message retention/deletion policy and appeals workflow are still required before public use.\n- The Listening Room is pseudonymous between participants, not anonymous to the platform. The server associates messages with authenticated accounts for safety and same-campus access control.
+- The Listening Room and Unknown Table migrations have to be applied to Supabase and the service environment configured before these experiences work. The current UI polls for new messages every five seconds; it is not a WebSocket realtime feed. Reports are stored, but a staffed moderation queue, response SLAs, audit tooling, message retention/deletion policy and appeals workflow are still required before public use.
+- The Listening Room is pseudonymous between participants, not anonymous to the platform. The server associates messages with authenticated accounts for safety and same-campus access control.
 - The Unknown Table supports queueing, pairing, mutual acceptance, private post-acceptance messages, message reports, persistent user-level blocks and optional mutual reveal of user-entered labels. It polls every four seconds; it is not WebSocket chat. Reports are stored but no staffed moderation console, response SLA or appeals workflow exists yet. Mutual reveal only shares the labels users enter; it does not expose legal names or account details.
 - AI scores are experimental suggestions, not scientific compatibility measurements.
 - The old Radar, map, missions and several other surfaces still contain fictional/local demo data. They must not be mistaken for live matching or multiplayer.
