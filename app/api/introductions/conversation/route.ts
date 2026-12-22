@@ -28,7 +28,7 @@ export async function GET(request:Request){
  if(!pair||pair.status!=="mutual"||new Date(pair.expires_at).getTime()<=Date.now())return NextResponse.json({error:"This conversation is no longer available."},{status:404});
  const {data:block}=await ctx.admin.from("blind_intro_blocks").select("id").eq("pair_id",pairId).limit(1).maybeSingle();
  if(block)return NextResponse.json({error:"This conversation has been closed."},{status:403});
- const {data:messages,error}=await ctx.admin.from("blind_intro_messages").select("id,sender_id,sender_alias,body,created_at").eq("pair_id",pairId).order("created_at",{ascending:true}).limit(150);
+ const {data:messages,error}=await ctx.admin.from("blind_intro_messages").select("id,sender_alias,body,created_at").eq("pair_id",pairId).order("created_at",{ascending:true}).limit(150);
  if(error)return NextResponse.json({error:"Could not load messages."},{status:500});
  const isA=pair.user_a===ctx.userId,otherRevealed=isA?pair.reveal_b:pair.reveal_a;
  const otherLabel=isA?pair.reveal_label_b:pair.reveal_label_a;
@@ -43,7 +43,7 @@ export async function POST(request:Request){
  if(action==="send"){
   const message=typeof body.message==="string"?body.message.trim():"";
   if(!message||message.length>1200)return NextResponse.json({error:"Messages must be 1–1,200 characters."},{status:400});
-  const {data,error}=await ctx.admin.from("blind_intro_messages").insert({pair_id:pairId,sender_id:ctx.userId,sender_alias:ctx.profile.alias,body:message}).select("id,sender_id,sender_alias,body,created_at").single();
+  const {data,error}=await ctx.admin.from("blind_intro_messages").insert({pair_id:pairId,sender_id:ctx.userId,sender_alias:ctx.profile.alias,body:message}).select("id,sender_alias,body,created_at").single();
   if(error)return NextResponse.json({error:error.message.includes("Message limit")||error.message.includes("wait")?error.message:"Message could not be sent."},{status:429});
   return NextResponse.json({message:data},{status:201});
  }
