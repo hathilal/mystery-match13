@@ -141,6 +141,21 @@ export default function Space(){
     "Reveal room":"The identity reveal","Connections":"Your connections"
   };
   const selectedPerson=PEOPLE.find(p=>p.id===selectedSignal)??PEOPLE[0];
+  const mapPeople=useMemo(()=>{
+    const filtered=ranked.filter(p=>mapFilter==="Everyone"||p.interests.includes(mapFilter)||p.intentions.includes(mapFilter));
+    return mapSort==="closest"?[...filtered].sort((a,b)=>b.score-a.score):[...filtered].sort((a,b)=>a.alias.localeCompare(b.alias));
+  },[ranked,mapFilter,mapSort]);
+  const transmissionPrompts=[
+    "What is one thing you wish people understood about you without having to explain it?",
+    "What tiny moment from this week would you replay if you could?",
+    "What is something you want to learn, but have not found the right person to learn it with?",
+    "What is an opinion you hold that sounds strange until you explain it?"
+  ];
+  const missions=[
+    {name:"THE ROOFTOP THEORY",type:"TWO-MIND CHALLENGE",time:"8 MIN",brief:"Build the most convincing argument for a ridiculous theory.",steps:["Choose a ridiculous theory","Each teammate adds evidence","Agree on a final 20-second pitch"],choices:["The moon is a giant night-light","Pigeons are campus administrators","Exams are a social experiment"],partner:["Add a plot twist","Find a fake scientific fact","Deliver the dramatic conclusion"]},
+    {name:"THE SOUNDTRACK SWAP",type:"CREATIVE CO-OP",time:"6 MIN",brief:"Pick a song for a moment that has not happened yet.",steps:["Choose a future moment","Pick a soundtrack mood","Create a one-line movie title"],choices:["First day in a new city","Unexpected victory","A perfect ordinary evening"],partner:["Choose the opening scene","Name the film","Write the closing line"]},
+    {name:"THE CAMPUS DETECTIVES",type:"CLUE COLLABORATION",time:"10 MIN",brief:"Solve a fictional campus mystery by combining two clues.",steps:["Read the first clue","Combine two interpretations","Reveal your team theory"],choices:["A missing library bookmark","A mysterious chalk symbol","A playlist left in the lab"],partner:["Question the obvious answer","Connect an unlikely clue","Make the final deduction"]}
+  ];
   const revealPerson=PEOPLE.find(p=>p.id===revealPersonId)??PEOPLE[0];
   const submitConfession=()=>{
     const clean=confession.trim().replace(/\s+/g," ");
