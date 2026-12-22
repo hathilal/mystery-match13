@@ -68,3 +68,7 @@ create trigger blind_intro_message_guard before insert on public.blind_intro_mes
 for each row execute function public.guard_blind_intro_message();
 
 grant usage on schema public to service_role;
+grant all on public.blind_intro_messages to service_role;
+grant all on public.blind_intro_message_reports to service_role;
+grant all on public.blind_intro_blocks to service_role;
+grant update on public.blind_intro_pairs to service_role;
