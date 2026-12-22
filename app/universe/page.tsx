@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import {
-  ArrowLeft, ArrowUpRight, AudioLines, BookHeart, BrainCircuit, Check,
-  ChevronRight, CircleDot, Compass, Fingerprint, Flame, LockKeyhole,
-  Orbit, Radio, ScanFace, Send, ShieldCheck, Sparkles, Stars, Telescope,
-  Users, WandSparkles, Zap
+  ArrowUpRight, AudioLines, BookHeart, BrainCircuit, Check,
+  ChevronRight, CircleDot, Compass, Fingerprint, LockKeyhole,
+  Orbit, Radio, Send, ShieldCheck, Sparkles, Stars, Telescope,
+  Users, Zap
 } from "lucide-react";
 import "./universe.css";
 
@@ -55,7 +55,7 @@ export default function UniversePage() {
   const [revealB, setRevealB] = useState(false);
   const [legends, setLegends] = useState<string[]>(["FIRST SIGNAL"]);
   const [tab, setTab] = useState("universe");
-  const earned = useMemo(() => legends.length, [legends]);
+  const earned = legends.length;
 
   return <main className="universe-page">
     <nav className="u-nav"><Link href="/" className="u-brand"><span><Orbit size={19}/></span> MYSTERY MATCH <small>/ THE UNKNOWN NETWORK</small></Link><div><a href="#daily">TRANSMISSION</a><a href="#missions">MISSIONS</a><a href="#observatory">OBSERVATORY</a></div><Link className="u-nav-cta" href="/space">OPEN YOUR SPACE <ArrowUpRight size={14}/></Link></nav>
