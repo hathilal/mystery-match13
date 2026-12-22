@@ -61,12 +61,13 @@ begin
     end if;
     return;
   end if;
-  delete from public.blind_intro_queue where user_id = p_user_id;
+  delete from public.blind_intro_queue where user_id = p_user_id or created_at < now() - interval '15 minutes';
 
   select q.user_id, p.alias into candidate
   from public.blind_intro_queue q
   join public.student_profiles p on p.user_id = q.user_id
   where q.campus_domain = p_campus_domain and q.user_id <> p_user_id
+    and q.created_at > now() - interval '15 minutes'
     and p.campus_verified_at is not null
     and not exists (
       select 1 from public.blind_intro_pairs x
