@@ -8,3 +8,5 @@
 .l-report-box select{min-width:0;flex:1;border:1px solid #d0ccc1;background:#fbfaf6;padding:8px;color:#211f1d;font:9px 'DM Sans',sans-serif}
 .l-report-box button{border:0;background:#8c4038;color:white;padding:9px;font:7px 'DM Mono',monospace}
 .l-report-box button.l-report-cancel{background:transparent;color:#716d65;border:1px solid #d0ccc1}
+
+.l-intro-link{display:flex;align-items:center;gap:6px;color:#3158d8;font:7px 'DM Mono',monospace;letter-spacing:.07em;white-space:nowrap}.l-intro-link:hover{color:#171918}@media(max-width:560px){.l-intro-link{font-size:6px;gap:3px}.l-intro-link svg{width:11px}}
