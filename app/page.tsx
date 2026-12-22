@@ -1,36 +1,100 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowDown, ArrowRight, AudioLines, ChevronRight, Compass, Eye, Fingerprint, Heart, LockKeyhole, MessageCircle, MoonStar, Sparkles, Users, Zap } from "lucide-react";
+import { ArrowDownRight, ArrowRight, AudioLines, Binary, Eye, Fingerprint, LockKeyhole, Radio, ScanLine, Shield, Sparkles, Orbit, Zap } from "lucide-react";
 
-const profiles = [
-  { code: "M-014", vibe: "The midnight thinker", tags: ["Indie music", "Deep talks", "Stargazing"], clue: "Has a playlist for every possible mood.", color: "lavender" },
-  { code: "M-027", vibe: "The chaos curator", tags: ["Bad jokes", "Photography", "Spontaneous plans"], clue: "Can turn a 10-minute break into an adventure.", color: "peach" },
-  { code: "M-031", vibe: "The quiet competitor", tags: ["Chess", "Sci-fi", "Late-night games"], clue: "Looks calm. Is absolutely not calm during a game.", color: "mint" },
+const files = [
+  { id: "01", code: "SUBJECT / 014", title: "The midnight thinker", clue: "Has a playlist for a situation that hasn't happened yet.", tags: ["2 AM theories", "Indie", "Stargazing"], color: "acid" },
+  { id: "02", code: "SUBJECT / 027", title: "The chaos curator", clue: "Can turn a cancelled plan into the best story of the week.", tags: ["Bad ideas", "Photography", "Memes"], color: "blue" },
+  { id: "03", code: "SUBJECT / 031", title: "The quiet menace", clue: "Says they're 'not competitive'. Keeps score anyway.", tags: ["Chess", "Sci-fi", "Night games"], color: "pink" },
+];
+const transmissions = [
+  "A stranger on campus knows the exact song you need today.",
+  "Somewhere, someone is also avoiding a deadline.",
+  "Your future favourite teammate is currently a total unknown.",
 ];
 
-const prompts = ["Would you rather explore an abandoned library or a city that never sleeps?", "What tiny thing instantly makes your day better?", "What is a hill you will absolutely die on?"];
-
 export default function Home() {
-  const [joined, setJoined] = useState(false);
-  const [active, setActive] = useState(0);
-  const [prompt, setPrompt] = useState(0);
-  const [liked, setLiked] = useState<string[]>([]);
-  const [showClue, setShowClue] = useState(false);
-  const toggleLike = (code: string) => setLiked(old => old.includes(code) ? old.filter(x => x !== code) : [...old, code]);
-  return <main>
-    <nav className="nav wrap"><a className="brand" href="#"><span className="brand-mark"><MoonStar size={19}/></span> MYSTERY<span className="brand-light">MATCH</span></a><div className="nav-links"><a href="#how">The experience</a><a href="#discover">Discover</a><a href="#safety">Your privacy</a></div><button className="nav-cta" onClick={() => location.assign("/enter")}>Enter the unknown <ArrowUpRightIcon/></button></nav>
-    <section className="hero wrap">
-      <div className="hero-copy"><div className="eyebrow"><span className="pulse"/> A CAMPUS SECRET, WAITING TO BE FOUND</div><h1>Your next<br/>favourite <em>person</em><br/>is a mystery.</h1><p className="hero-sub">Not another dating app. A secret little corner of campus where shared energy turns strangers into stories.</p><div className="hero-actions"><button className="primary" onClick={() => location.assign("/enter")}>Find your plot twist <ArrowRight size={17}/></button><a className="text-link" href="#how">See how it works <ArrowDown size={15}/></a></div><div className="hero-proof"><div className="avatar-stack"><i>✦</i><i>☻</i><i>✧</i></div><span>For campus people, by campus people.</span></div></div>
-      <div className="hero-art"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="hero-glow"/><div className="floating-note note-top"><Sparkles size={14}/> SAME WAVELENGTH?</div><div className="mystery-card"><div className="card-top"><span>UNKNOWN / 0{active+1}</span><span className="online-dot"/> <span>IN YOUR ORBIT</span></div><div className="silhouette"><div className="halo"/><div className="head"/><div className="body-shape"/><span className="question">?</span></div><div className="mystery-meta"><span className="micro">POTENTIAL CONNECTION</span><h3>{profiles[active].vibe}</h3><p>{profiles[active].tags.join(" · ")}</p></div><button className="reveal-button" onClick={() => setShowClue(v => !v)}><Eye size={15}/>{showClue ? "Hide the clue" : "Reveal a clue"}</button>{showClue && <div className="clue-pop">{profiles[active].clue}</div>}</div><div className="floating-note note-bottom"><span>✳</span> NO SWIPING. JUST VIBES.</div><div className="side-stamp">MM<br/><small>EST. 2026</small></div></div>
+  const [file, setFile] = useState(0);
+  const [clue, setClue] = useState(false);
+  const [transmission, setTransmission] = useState(0);
+  const [frequency, setFrequency] = useState(false);
+  const active = files[file];
+  const enter = () => location.assign("/enter");
+
+  return <main className="signal-home">
+    <nav className="signal-nav">
+      <a className="signal-brand" href="#"><span className="signal-brand-icon"><Orbit size={19}/></span><span>M/M<span className="brand-slash">_</span></span><small>THE CAMPUS EXPERIMENT</small></a>
+      <div className="signal-nav-links"><a href="#protocol">THE PROTOCOL</a><a href="#archive">THE ARCHIVE</a><a href="#privacy">PRIVACY FIRST</a></div>
+      <button className="signal-enter" onClick={enter}>GET ACCESS <ArrowRight size={15}/></button>
+    </nav>
+
+    <section className="signal-hero">
+      <div className="hero-grid-lines"/>
+      <div className="hero-index"><span>INDEPENDENT CAMPUS NETWORK</span><span>ISSUE Nº 001 — 2026</span></div>
+      <div className="hero-main">
+        <div className="hero-copy-new">
+          <div className="signal-live"><i/> FREQUENCY DETECTED / YOU'RE EARLY</div>
+          <h1>THE<br/><span>UNKNOWN</span><br/>IS <em>INTERESTING.</em></h1>
+          <p className="hero-description">A social experiment for people who are tired of predictable introductions. No glossy profiles. No swipe treadmill. Just clues, strange little missions and people worth discovering.</p>
+          <div className="hero-cta-row"><button className="signal-primary" onClick={enter}>ENTER THE EXPERIMENT <ArrowDownRight size={18}/></button><span>01—04 / READ THE RULES</span></div>
+          <div className="hero-footnote"><Binary size={15}/> YOUR FACE IS NOT YOUR INTRODUCTION.</div>
+        </div>
+        <div className="scanner-stage">
+          <div className="scanner-label label-a">LIVE SCAN <b>●</b></div><div className="scanner-label label-b">CAMPUS / ENCRYPTED</div>
+          <div className="scanner-ring ring-outer"/><div className="scanner-ring ring-mid"/><div className="scanner-ring ring-inner"/>
+          <div className="scanner-cross cross-h"/><div className="scanner-cross cross-v"/>
+          <div className="scanner-core"><div className="core-mask"><span>?</span></div><div className="core-caption">IDENTITY<br/>NOT FOUND</div></div>
+          <div className="scan-beam"/>
+          <div className="scan-chip chip-one"><AudioLines size={15}/><span>WAVELENGTH<br/><b>UNCLASSIFIED</b></span></div>
+          <div className="scan-chip chip-two"><Fingerprint size={15}/><span>PERSONA<br/><b>SEALED</b></span></div>
+          <div className="scan-coordinate">31° / 76°<br/>SOMEWHERE ON CAMPUS</div>
+          <div className="scanner-stamp">NOT A<br/>DATING<br/>APP<span>↗</span></div>
+        </div>
+      </div>
+      <div className="hero-bottomline"><span>SCROLL TO DECODE <ArrowDownRight size={13}/></span><span>CONNECTIONS WITHOUT THE PERFORMANCE.</span><span>MM—001</span></div>
     </section>
-    <section className="ticker"><div className="ticker-track"><span>MEET WITHOUT THE PRESSURE</span> ✳ <span>CONNECT BEYOND THE PROFILE</span> ✳ <span>LET CURIOSITY LEAD</span> ✳ <span>MEET WITHOUT THE PRESSURE</span> ✳ <span>CONNECT BEYOND THE PROFILE</span> ✳</div></section>
-    <section className="section wrap" id="how"><div className="section-heading"><div><div className="eyebrow">THE ART OF THE UNEXPECTED</div><h2>Good connections<br/>have a <em>plot.</em></h2></div><p>No awkward cold starts. No pressure to perform. Just a few clever steps that let your personality do the talking.</p></div><div className="steps"><article className="step"><span className="step-no">01 / THE ENTRY</span><div className="step-icon"><Fingerprint/></div><h3>Get on the list.</h3><p>Join with your verified campus identity. Your public profile stays pseudonymous until you decide otherwise.</p></article><article className="step"><span className="step-no">02 / THE SIGNAL</span><div className="step-icon"><AudioLines/></div><h3>Find your frequency.</h3><p>Answer playful prompts about your humour, interests and energy. We look for overlap, not perfection.</p></article><article className="step"><span className="step-no">03 / THE REVEAL</span><div className="step-icon"><LockKeyhole/></div><h3>Unlock the connection.</h3><p>Explore mystery profiles. Chat only after mutual interest. Reveal your identity only when both say yes.</p></article></div></section>
-    <section className="discover" id="discover"><div className="wrap discover-inner"><div className="discover-copy"><div className="eyebrow">A LITTLE CURIOSITY NEVER HURT</div><h2>Someone here<br/>gets your <em>weird.</em></h2><p>Three mystery profiles. A few clues. Zero pressure to be anyone but yourself.</p><div className="profile-controls">{profiles.map((p,i)=><button key={p.code} className={active===i?"selected":""} onClick={()=>{setActive(i);setShowClue(false)}} aria-label={`View mystery profile ${i+1}`}>{String(i+1).padStart(2,"0")}</button>)}</div><div className="discover-hint"><Compass size={16}/> Pick a signal. See where it leads.</div></div><div className="profile-preview"><div className="preview-top"><span>YOUR MYSTERY DECK</span><span>01 — 03</span></div><div className={`profile-art ${profiles[active].color}`}><div className="profile-symbol">✳</div><span className="profile-code">{profiles[active].code}</span><div className="profile-blur">IDENTITY<br/>CLASSIFIED</div></div><div className="preview-bottom"><div><span className="micro">CURRENTLY IN YOUR ORBIT</span><h3>{profiles[active].vibe}</h3><div className="tag-row">{profiles[active].tags.map(t=><span key={t}>{t}</span>)}</div></div><button className={liked.includes(profiles[active].code)?"heart liked":"heart"} onClick={()=>toggleLike(profiles[active].code)} aria-label="Show interest"><Heart size={20} fill={liked.includes(profiles[active].code)?"currentColor":"none"}/></button></div><div className="mutual-note">{liked.includes(profiles[active].code)?"Signal sent. If it’s mutual, the story continues.":"A mutual signal unlocks the next chapter."}</div></div></div></section>
-    <section className="prompt-section wrap"><div className="prompt-label"><Zap size={16}/> THE ICEBREAKER FILES</div><div className="prompt-card"><span className="micro">QUESTION OF THE MOMENT / 0{prompt+1}</span><h2>“{prompts[prompt]}”</h2><button onClick={()=>setPrompt(p=>(p+1)%prompts.length)}>Another question <ArrowRight size={16}/></button></div></section>
-    <section className="safety" id="safety"><div className="wrap safety-inner"><div className="safety-icon"><LockKeyhole size={24}/></div><div><div className="eyebrow">MYSTERY IS FUN. YOUR SAFETY IS NOT OPTIONAL.</div><h2>Your identity.<br/><em>Your call.</em></h2></div><div className="safety-points"><p><span>01</span> Pseudonymous profiles by default.</p><p><span>02</span> Mutual interest before messaging.</p><p><span>03</span> Mutual consent before identity reveal.</p><p><span>04</span> Block, report and leave whenever you want.</p></div></div></section>
-    <section className="join wrap" id="join"><div className="join-box"><div className="join-star">✳</div><div className="eyebrow">THE FIRST CHAPTER STARTS HERE</div><h2>Curiosity looks<br/>good on <em>you.</em></h2><p>We’re setting up the campus launch. Get ready to meet people you might never have crossed paths with.</p><button className="primary" onClick={()=>location.assign("/enter")}>Count me in <ArrowRight size={17}/></button><span className="join-small">{joined?"Demo interest saved in this session — no data has been submitted.":"No spam. No pressure. Just a little mystery."}</span></div></section>
-    <footer className="footer wrap"><a className="brand" href="#"><span className="brand-mark"><MoonStar size={18}/></span> MYSTERY<span className="brand-light">MATCH</span></a><span>Made for the curious. Built around consent.</span><span>© 2026 MYSTERY MATCH</span></footer>
+
+    <section className="transmission-strip">
+      <span className="transmission-tag"><Radio size={14}/> INCOMING TRANSMISSION</span>
+      <p>“{transmissions[transmission]}”</p>
+      <button onClick={()=>setTransmission(t=>(t+1)%transmissions.length)} aria-label="Next transmission"><ArrowRight size={17}/></button>
+    </section>
+
+    <section className="protocol-section" id="protocol">
+      <div className="section-meta"><span>01 / THE PROTOCOL</span><span>THREE STEPS. NO SCRIPT.</span></div>
+      <div className="protocol-heading"><h2>BE A PERSON.<br/><em>NOT A PROFILE.</em></h2><p>We turned meeting people into a low-stakes campus adventure. Curiosity does the heavy lifting. You keep control of the reveal.</p></div>
+      <div className="protocol-grid">
+        <article><span className="protocol-number">A—01</span><div className="protocol-icon"><Fingerprint/></div><h3>Choose your cover.</h3><p>Pick an alias and build a tiny personality signal. Your real name stays out of the room.</p><span className="protocol-foot">ALIAS FIRST / ALWAYS</span></article>
+        <article><span className="protocol-number">A—02</span><div className="protocol-icon"><ScanLine/></div><h3>Follow the signal.</h3><p>Find people through odd questions, shared interests and campus quests—not a face-rating contest.</p><span className="protocol-foot">VIBES OVER VISUALS</span></article>
+        <article><span className="protocol-number">A—03</span><div className="protocol-icon"><LockKeyhole/></div><h3>Unlock together.</h3><p>A mutual signal opens the next step. Real identities are revealed only when both people agree.</p><span className="protocol-foot">TWO YESSES / ONE REVEAL</span></article>
+      </div>
+    </section>
+
+    <section className="archive-section" id="archive">
+      <div className="archive-top"><div><span className="section-meta">02 / THE ANONYMOUS ARCHIVE</span><h2>THREE FILES.<br/><em>ZERO CONTEXT.</em></h2></div><p>These are fictional sample identities. Tap through the files. The clue is all you get.</p></div>
+      <div className="archive-layout">
+        <div className="archive-list">{files.map((f,i)=><button key={f.id} className={file===i?"archive-tab active":"archive-tab"} onClick={()=>{setFile(i);setClue(false)}}><span>{f.id}</span><b>{f.code}</b><span>{file===i?"OPEN ↗":"SEALED"}</span></button>)}</div>
+        <article className={"dossier-card dossier-"+active.color}>
+          <div className="dossier-top"><span>PERSONA DOSSIER / {active.code}</span><span>REDACTED COPY</span></div>
+          <div className="dossier-visual"><div className="dossier-orbit"/><div className="dossier-symbol">{["✳","⌁","◈"][file]}</div><div className="dossier-redaction">[ IDENTITY<br/>REDACTED ]</div><span className="dossier-watermark">M/M</span></div>
+          <div className="dossier-info"><span className="dossier-kicker">CURRENTLY UNIDENTIFIED</span><h3>{active.title}</h3><div className="dossier-tags">{active.tags.map(t=><span key={t}>#{t.replaceAll(" ","")}</span>)}</div></div>
+          <div className="dossier-bottom"><button onClick={()=>setClue(v=>!v)}><Eye size={15}/> {clue?"HIDE EVIDENCE":"REVEAL ONE CLUE"}</button><span>{clue?active.clue:"••• ••• ••• •••"}</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section className="side-quest-section">
+      <div className="quest-orbit"><div className="quest-orbit-inner">?</div><span>QUEST / 001</span></div>
+      <div className="quest-copy"><span className="section-meta">03 / SIDE QUESTS</span><h2>YOUR CAMPUS<br/>HAS <em>LORE.</em></h2><p>Not everything starts with a chat. Decode a clue. Find a hidden campus landmark. Answer a ridiculous question. Collect little moments with people who match your energy.</p><div className="quest-pills"><span>◉ CAMPUS QUESTS</span><span>✳ MINI GAMES</span><span>↗ SECRET ROOMS</span></div><button className="quest-preview" onClick={()=>setFrequency(v=>!v)}>{frequency?"SIGNAL LOCKED — DEMO PREVIEW":"TRY A 5-SECOND VIBE CHECK"} <Zap size={15}/></button>{frequency&&<div className="frequency-result">TRANSMISSION: Would you rather get lost in a new city or find a secret room in your own campus?</div>}</div>
+    </section>
+
+    <section className="privacy-section" id="privacy">
+      <div className="privacy-heading"><Shield size={22}/><span>04 / THE NON-NEGOTIABLES</span></div><h2>MYSTERY IS A GAME.<br/><em>CONSENT IS NOT.</em></h2>
+      <div className="privacy-grid"><div><b>01</b><h3>Alias by default.</h3><p>Your real identity is not public profile material.</p></div><div><b>02</b><h3>Mutual means mutual.</h3><p>No one-sided signal unlocks a private conversation.</p></div><div><b>03</b><h3>Reveal by choice.</h3><p>Both people must explicitly agree before identity reveal.</p></div><div><b>04</b><h3>Exit is always open.</h3><p>Block, report or leave. Safety beats engagement metrics.</p></div></div>
+    </section>
+
+    <section className="final-transmission"><div className="final-noise">M/M—001</div><span>END OF TRANSMISSION / BEGINNING OF SOMETHING</span><h2>DON'T BE<br/>A STRANGER<br/><em>FOREVER.</em></h2><button className="signal-primary" onClick={enter}>REQUEST ACCESS <ArrowRight size={17}/></button><p>FRONTEND PREVIEW · LOCAL DEMO · NO REAL MATCHING YET</p></section>
+    <footer className="signal-footer"><a className="signal-brand" href="#"><span className="signal-brand-icon"><Orbit size={18}/></span><span>M/M<span className="brand-slash">_</span></span></a><span>MADE FOR THE CURIOUS. BUILT AROUND CONSENT.</span><span>© MYSTERY MATCH / 2026</span></footer>
   </main>;
 }
-function ArrowUpRightIcon(){return <ChevronRight size={15}/>;}
