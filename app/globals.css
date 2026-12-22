@@ -209,3 +209,5 @@ html{scroll-behavior:smooth}body{background:var(--mm-paper);color:var(--mm-ink);
 .signal-footer{background:#1b1918;color:#e9e4db}
 .universe-invitation{background:#24201e}
 @media(max-width:800px){.signal-nav{padding-inline:20px}.signal-nav-links{display:none}.signal-hero{min-height:0}.hero-copy-new h1{font-size:clamp(55px,14vw,80px)}}
+
+.network-feature:nth-child(4),.network-feature:nth-child(5){grid-column:span 2}
