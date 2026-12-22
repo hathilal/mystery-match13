@@ -140,7 +140,7 @@ export default function Space(){
     "Blind link":"The blind connection","Your signals":"Signals in the dark",
     "Reveal room":"The identity reveal","Connections":"Your connections"
   };
-  const selectedPerson=ranked.find(p=>p.id===selectedSignal)??ranked[0]??PEOPLE[0];
+  const selectedPerson=ranked.find(p=>p.id===selectedSignal)??{...PEOPLE[0],score:0};
   const mapPeople=useMemo(()=>{
     const filtered=ranked.filter(p=>mapFilter==="Everyone"||p.interests.includes(mapFilter)||p.intentions.includes(mapFilter));
     return mapSort==="closest"?[...filtered].sort((a,b)=>b.score-a.score):[...filtered].sort((a,b)=>a.alias.localeCompare(b.alias));
