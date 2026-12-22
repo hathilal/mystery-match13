@@ -44,7 +44,20 @@ function scorePerson(p:Person, interests:string[], intentions:string[], vibe:str
     "The competitive one":["Gaming","Dry & witty"],"The creative soul":["Playful","One-on-one"]
   };
   const vibeFit = vibeMap[vibe] ? (vibeMap[vibe].some(v=>[p.energy,p.humour,p.social].includes(v))?1:.48) : .55;
-  const answerFit = Object.values(answers).length ? (Object.values(answers).filter(v=>[p.energy,p.humour,p.social,"Deep conversations"].includes(v)).length/Math.max(Object.values(answers).length,1)) : .5;
+  const answerTargets:Record<string,string[]> = {
+    energy:["Night owl","Big groups","Flexible","Early bird"],
+    humour:["Dry & witty","Chaotic","Playful","Flexible"],
+    conversation:["Deep conversations","Big groups","Tech","One-on-one"],
+    social:["Small circles","Big groups","One-on-one","Flexible"]
+  };
+  const answerEntries=Object.entries(answers);
+  const answerFit=answerEntries.length ? answerEntries.reduce((total,[key,value])=>{
+    const q=QUESTIONS.find(item=>item.key===key);
+    const optionIndex=q?.opts.indexOf(value) ?? -1;
+    const target=answerTargets[key]?.[optionIndex];
+    const profileSignals=[p.energy,p.humour,p.social,...p.intentions];
+    return total+(target&&profileSignals.includes(target)?1:0);
+  },0)/answerEntries.length : .5;
   return Math.round(interest*30 + intent*25 + vibeFit*20 + answerFit*25);
 }
 
