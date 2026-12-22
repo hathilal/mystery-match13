@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowDownRight, ArrowRight, Binary, Eye, LockKeyhole, Radio, Shield, Orbit, Zap } from "lucide-react";
+import { ArrowDownRight, ArrowRight, Binary, Eye, Fingerprint, ScanLine, LockKeyhole, Radio, Shield, Orbit, Zap } from "lucide-react";
 
 const files = [
   { id: "01", code: "SUBJECT / 014", title: "The midnight thinker", clue: "Has a playlist for a situation that hasn't happened yet.", tags: ["2 AM theories", "Indie", "Stargazing"], color: "acid" },
@@ -26,7 +26,7 @@ export default function Home() {
   return <main className="signal-home">
     <nav className="signal-nav">
       <a className="signal-brand" href="#"><span className="signal-brand-icon"><Orbit size={19}/></span><span>M/M<span className="brand-slash">_</span></span><small>THE CAMPUS EXPERIMENT</small></a>
-      <div className="signal-nav-links"><a href="#protocol">THE PROTOCOL</a><a href="#network">THE NETWORK</a><a href="#privacy">PRIVACY FIRST</a></div>
+      <div className="signal-nav-links"><a href="#protocol">THE PROTOCOL</a><a href="/universe">THE UNIVERSE ↗</a><a href="#network">THE NETWORK</a><a href="#privacy">PRIVACY FIRST</a></div>
       <button className="signal-enter" onClick={enter}>GET ACCESS <ArrowRight size={15}/></button>
     </nav>
 
@@ -38,7 +38,7 @@ export default function Home() {
           <div className="signal-live"><i/> FREQUENCY DETECTED / YOU'RE EARLY</div>
           <h1>THE<br/><span>UNKNOWN</span><br/>IS <em>INTERESTING.</em></h1>
           <p className="hero-description">A social experiment for people who are tired of predictable introductions. No glossy profiles. No swipe treadmill. Just clues, strange little missions and people worth discovering.</p>
-          <div className="hero-cta-row"><button className="signal-primary" onClick={enter}>ENTER THE EXPERIMENT <ArrowDownRight size={18}/></button><span>01—04 / READ THE RULES</span></div>
+          <div className="hero-cta-row"><button className="signal-primary" onClick={enter}>ENTER THE EXPERIMENT <ArrowDownRight size={18}/></button><Link href="/universe" className="universe-hero-link">EXPLORE THE UNIVERSE ↗</Link><span>01—04 / READ THE RULES</span></div>
           <div className="hero-footnote"><Binary size={15}/> YOUR FACE IS NOT YOUR INTRODUCTION.</div>
         </div>
         <div className="scanner-stage editorial-stage">
@@ -95,7 +95,7 @@ export default function Home() {
     <section className="network-section" id="network">
       <div className="section-meta"><span>04 / INSIDE THE NETWORK</span><span>MORE THAN A MATCH</span></div>
       <div className="network-heading"><h2>A WORLD OF<br/><em>WAYS TO CONNECT.</em></h2><p>Not every connection begins with a profile. Sometimes it begins with a question, a strange mission or a thought you thought was yours alone.</p></div>
-      <div className="network-feature-grid">
+      <div className="universe-invitation"><div><span>THE NEXT DIMENSION / MM—001</span><b>THE CAMPUS IS NOT A PLACE. IT IS A UNIVERSE OF PEOPLE.</b></div><Link href="/universe">ENTER THE FULL UNIVERSE <ArrowRight size={16}/></Link></div><div className="network-feature-grid">
         <article className="network-feature feature-map"><span>01 / DISCOVERY</span><b>✳</b><h3>The Signal Map</h3><p>Explore a constellation of shared interests and unexpected people.</p><Link href="/enter">ENTER THE MAP ↗</Link></article>
         <article className="network-feature feature-time"><span>02 / RITUAL</span><b>11:11</b><h3>The daily transmission</h3><p>One question. A campus full of different answers.</p><Link href="/enter">CATCH THE SIGNAL ↗</Link></article>
         <article className="network-feature feature-notes"><span>03 / EXPRESSION</span><b>✎</b><h3>The Observatory</h3><p>Anonymous thoughts, creative invitations and small truths.</p><Link href="/enter">READ THE NOTES ↗</Link></article>
