@@ -10,11 +10,11 @@ MYSTERY MATCH is a story-led campus social discovery product. Students create ps
 - **Asynchronous matching queue** — a story can wait until other verified, opted-in students submit theirs.
 - **AI story analysis** — server-side OpenAI comparison for shared signals and conversation starters. Raw stories are not returned to other students.
 - **Mutual-consent discovery** — AI suggestions are not a chat or identity-reveal permission. Independent acceptance and server-enforced reveal flows remain separate requirements.
-- **Existing discovery prototype** — Signal Map, Radar, Match Lab, 11:11 Transmission, Mystery Missions, Observatory and other local demo experiences remain available.
+- **The Listening Room** — four campus-only pseudonymous conversation rooms. Participants see aliases, not each other’s campus email or legal identity. Messages are served through authenticated server routes, refreshed every five seconds, and can be reported. The platform retains account-linked records for safety; this is anonymity between participants, not invisibility to the operator.\n- **Existing discovery prototype** — Signal Map, Radar, Match Lab, 11:11 Transmission, Mystery Missions, Observatory and other local demo experiences remain available.
 
 ## Backend foundation added
 
-- SQL schema and RLS policies: `supabase/migrations/202612220001_story_matching.sql`
+- SQL schema and RLS policies: `supabase/migrations/202612220001_story_matching.sql`\n- Anonymous room schema and rate guard: `supabase/migrations/202612220002_anonymous_rooms.sql`\n- Room API: `app/api/rooms/messages/route.ts` and `app/api/rooms/report/route.ts`\n- Listening Room UI: `/listening-room`
 - Campus email OTP endpoints: `app/api/verification/start/route.ts` and `app/api/verification/confirm/route.ts`
 - Verification UI: `/verify`
 - Private story submission endpoint and UI: `/api/stories/submit` and `/story`
@@ -50,7 +50,7 @@ Never expose the service-role or OpenAI key through a `NEXT_PUBLIC_` variable.
 - The institution's real approved email domain is not configured in this repository; an administrator must add it.
 - Email OTP verifies mailbox control, not enrollment. Institution SSO or an approved enrollment check is still needed for stronger student verification.
 - The current analysis endpoint runs when a user requests it. A scheduled queue/worker should automatically process newly eligible stories, deduplicate by story version and apply quotas.
-- Rate limiting, abuse monitoring, audit logs, deletion/withdrawal workflows and privacy/legal review are required before public use.
+- The Listening Room migration has to be applied to Supabase and the service environment configured before messaging works. The current UI polls for new messages every five seconds; it is not a WebSocket realtime feed. Reports are stored, but a staffed moderation queue, response SLAs, audit tooling, message retention/deletion policy and appeals workflow are still required before public use.\n- The Listening Room is pseudonymous between participants, not anonymous to the platform. The server associates messages with authenticated accounts for safety and same-campus access control.
 - Independent accept/decline endpoints, real-time messaging, block/report/moderation/appeals and server-enforced identity reveal are still required.
 - AI scores are experimental suggestions, not scientific compatibility measurements.
 - The old Radar, map, missions and several other surfaces still contain fictional/local demo data. They must not be mistaken for live matching or multiplayer.
