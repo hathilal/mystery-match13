@@ -83,3 +83,25 @@ grant all on public.blind_intro_message_reports to service_role;
 grant all on public.blind_intro_blocks to service_role;
 grant all on public.blind_intro_user_blocks to service_role;
 grant update on public.blind_intro_pairs to service_role;
+
+create or replace function public.accept_blind_intro(p_pair_id uuid,p_user_id uuid)
+returns text language plpgsql security definer set search_path=public as $
+declare p public.blind_intro_pairs%rowtype; next_a boolean; next_b boolean;
+begin
+  select * into p from public.blind_intro_pairs where id=p_pair_id for update;
+  if p.id is null or p.status not in ('pending','mutual') or p.expires_at<=now()
+     or (p.user_a<>p_user_id and p.user_b<>p_user_id) then
+    raise exception 'This introduction is no longer available.';
+  end if;
+  next_a := p.accepted_a or p.user_a=p_user_id;
+  next_b := p.accepted_b or p.user_b=p_user_id;
+  update public.blind_intro_pairs
+    set accepted_a=next_a,accepted_b=next_b,
+        status=case when next_a and next_b then 'mutual' else 'pending' end,
+        expires_at=case when next_a and next_b then now()+interval '7 days' else p.expires_at end
+    where id=p_pair_id;
+  return case when next_a and next_b then 'mutual' else 'pending' end;
+end;
+$;
+revoke all on function public.accept_blind_intro(uuid,uuid) from public,anon,authenticated;
+grant execute on function public.accept_blind_intro(uuid,uuid) to service_role;
