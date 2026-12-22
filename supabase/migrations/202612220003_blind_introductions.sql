@@ -70,6 +70,11 @@ begin
     and q.created_at > now() - interval '15 minutes'
     and p.campus_verified_at is not null
     and not exists (
+      select 1 from public.blind_intro_user_blocks b
+      where (b.blocker_id = p_user_id and b.blocked_id = q.user_id)
+         or (b.blocker_id = q.user_id and b.blocked_id = p_user_id)
+    )
+    and not exists (
       select 1 from public.blind_intro_pairs x
       where x.status in ('pending','mutual') and x.expires_at > now()
         and (x.user_a = q.user_id or x.user_b = q.user_id)
