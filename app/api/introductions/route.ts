@@ -70,16 +70,10 @@ export async function POST(request: Request) {
     return NextResponse.json({state:"idle"});
   }
   if(action==="accept") {
-    const {data:pair}=await ctx.admin.from("blind_intro_pairs").select("id,user_a,user_b,accepted_a,accepted_b,status")
-      .eq("id",body.pairId).in("status",["pending","mutual"]).gt("expires_at",new Date().toISOString()).maybeSingle();
-    if(!pair || (pair.user_a!==ctx.userId && pair.user_b!==ctx.userId))
-      return NextResponse.json({error:"This introduction is no longer available."},{status:404});
-    const isA=pair.user_a===ctx.userId;
-    const update=isA?{accepted_a:true}:{accepted_b:true};
-    const both=(isA?true:pair.accepted_a)&&(isA?pair.accepted_b:true);
-    const {error}=await ctx.admin.from("blind_intro_pairs").update({...update,status:both?"mutual":"pending",...(both?{expires_at:new Date(Date.now()+7*24*60*60*1000).toISOString()}:{})}).eq("id",pair.id);
-    if(error) return NextResponse.json({error:"Could not confirm the introduction."},{status:500});
-    return NextResponse.json({state:both?"mutual":"matched"});
+    const pairId=typeof body.pairId==="string"?body.pairId:"";
+    const {data,error}=await ctx.admin.rpc("accept_blind_intro",{p_pair_id:pairId,p_user_id:ctx.userId});
+    if(error)return NextResponse.json({error:"This introduction is no longer available or could not be accepted."},{status:409});
+    return NextResponse.json({state:data==="mutual"?"mutual":"matched"});
   }
   return NextResponse.json({error:"Unknown action."},{status:400});
 }
