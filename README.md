@@ -1,17 +1,47 @@
 # MYSTERY MATCH
 
-A privacy-first, campus-exclusive social discovery experience. Built in phases; real student verification, matching, and messaging require a configured Supabase project.
+MYSTERY MATCH is a campus-exclusive social discovery concept built around pseudonymous identities, curiosity-led introductions, shared missions and mutual consent.
 
-## Status
+## Current frontend experience
 
-The frontend now includes a hybrid discovery experience: compatibility radar, personality Match Lab, Blind Link walkthrough, side quests, outgoing signals, and a mutual-connection preview. Demo profiles are fictional and are not real students. Local demo state is stored in the browser; no live matching or messaging is active.
+- **Landing experience** — editorial identity system, custom dossier hero, protocol, archive, network feature index and privacy principles.
+- **Pseudonymous onboarding** — alias, personality vibe, interests and connection intentions. Optional romantic discovery has a frontend 18+ confirmation gate; this is not age verification.
+- **Signal Map** — abstract constellation interface for exploring fictional profiles. It does not use or expose physical location.
+- **Compatibility Radar** — transparent heuristic recommendations with fictional demo profiles.
+- **Match Lab** — scenario-based answers that influence the demo recommendation order.
+- **11:11 Transmission** — daily-question ritual with a local-only response preview.
+- **Mystery Missions** — playful prompts and side-quest concepts.
+- **Confession Observatory** — local anonymous-note wall and reaction preview.
+- **Campus Pulse** — illustrative, non-live community activity cards.
+- **Blind Link** — guided anonymous introduction walkthrough.
+- **Reveal Room** — two simulated independent consent choices before a demo reveal.
+- **Signals and Connections** — local signal state and fictional mutual-connection preview.
 
-## Matching model (frontend prototype)\n\nThe demo ranks fictional profiles using configurable weights for shared interests (30%), compatible intentions (25%), onboarding vibe fit (20%), and Match Lab answer signals (25%). This is a playful recommendation heuristic, not a validated psychological or romantic compatibility measure. A real implementation must calculate eligibility and mutual matches server-side.\n\n## Frontend routes\n\n- `/` — signal/noir landing page\n- `/enter` — pseudonymous onboarding and optional 18+ confirmation for romantic discovery\n- `/space` — hybrid discovery and matching experience\n\n## Planned stack
+## Demo limitations
+
+This repository currently contains a frontend prototype. It does not provide real student accounts, campus verification, live matching, real messaging, real-time transmissions, or a production moderation service. Demo profiles and Campus Pulse numbers are fictional placeholders. Some interactions are stored only in browser state/local storage. Do not use the demo to collect real student personal information.
+
+## Product principles
+
+1. Pseudonymous by default.
+2. No private chat before mutual interest.
+3. No identity reveal without two independent, explicit yeses.
+4. Blocking, reporting, moderation and appeals are launch requirements, not optional enhancements.
+5. No public exact-location tracking.
+6. Romantic discovery is optional and must be restricted to verified eligible adults in a production backend.
+7. Community metrics must be aggregated with minimum group-size thresholds to protect privacy.
+
+## Matching prototype
+
+The demo recommendation heuristic uses shared interests (30%), compatible intentions (25%), onboarding vibe fit (20%) and Match Lab answer signals (25%). These weights are illustrative product logic, not a scientifically validated measure of compatibility. Production matching and eligibility must be enforced server-side.
+
+## Stack
 
 - Next.js App Router + TypeScript
-- Tailwind CSS + Framer Motion
-- Supabase Auth, Postgres, Realtime, and Row Level Security
-- Zod for validation
+- React
+- CSS design system
+- Lucide icons
+- Supabase packages are present as future backend foundations; no production Supabase integration is active.
 
 ## Local development
 
@@ -20,11 +50,16 @@ npm install
 npm run dev
 ```
 
-Create `.env.local` from `.env.example` when configuring Supabase. Never expose a Supabase service-role key in the browser.
+Create `.env.local` from `.env.example` when implementing Supabase. Never expose a Supabase service-role key in browser code.
 
-## Privacy and safety
+## Before public launch
 
-- Mutual interest is required before a match can chat.
-- Identity reveal is an explicit, mutual opt-in.
-- Anonymous content requires reporting, blocking, and moderation controls before public launch.
-- Do not use demo mode for real student data.
+- Implement verified campus membership and secure authentication.
+- Define a minimal, privacy-reviewed student profile schema.
+- Enforce match and reveal consent with server-side authorization and auditable state transitions.
+- Build private messaging with abuse controls and user-controlled retention.
+- Build reporting, blocking, moderation queues, appeals and escalation.
+- Verify adult eligibility server-side for any romantic-discovery feature.
+- Add rate limits, spam prevention, CSRF protections and security tests.
+- Conduct accessibility, performance, privacy and threat-model reviews.
+- Replace all fictional profiles and illustrative metrics with consented, verified data.
