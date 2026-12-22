@@ -6,7 +6,7 @@ import {
   Activity, ArrowRight, ArrowLeft, AudioLines, Brain, Check, ChevronRight,
   Compass, Eye, Fingerprint, Gamepad2, Heart, LockKeyhole, MessageCircle,
   Orbit, Radio, RefreshCw, ScanLine, Send, ShieldCheck, Sparkles, Swords,
-  Users, X, Zap
+  Users, X, Zap, Map, Clock3
 } from "lucide-react";
 
 type Person = {
@@ -78,6 +78,18 @@ export default function Space(){
   const [menu,setMenu]=useState(false);
   const [showClue,setShowClue]=useState(false);
   const [loaded,setLoaded]=useState(false);
+  const [selectedSignal,setSelectedSignal]=useState("MM-021");
+  const [transmissionAnswer,setTransmissionAnswer]=useState("");
+  const [confession,setConfession]=useState("");
+  const [confessions,setConfessions]=useState([
+    {id:"C-01",text:"I wish there were more people who wanted to make things just for the joy of it.",tag:"CREATIVE LONELINESS",replies:12},
+    {id:"C-02",text:"Looking for a teammate who takes silly side quests way too seriously.",tag:"OPEN INVITATION",replies:8},
+    {id:"C-03",text:"Sometimes the best part of a day is a conversation you didn't plan.",tag:"SMALL MOMENT",replies:19}
+  ]);
+  const [revealPersonId,setRevealPersonId]=useState("MM-021");
+  const [revealSelfConsent,setRevealSelfConsent]=useState(false);
+  const [revealOtherConsent,setRevealOtherConsent]=useState(false);
+  const [pulseCategory,setPulseCategory]=useState("All signals");
 
   useEffect(()=>{
     try{
@@ -93,13 +105,33 @@ export default function Space(){
   useEffect(()=>{if(loaded){localStorage.setItem("mm_signals",JSON.stringify(signals));localStorage.setItem("mm_mutuals",JSON.stringify(mutuals));localStorage.setItem("mm_answers",JSON.stringify(answers));}},[signals,mutuals,answers,loaded]);
 
   const ranked=useMemo(()=>PEOPLE.map(p=>({...p,score:scorePerson(p,interests,intentions,vibe,answers)})).sort((a,b)=>b.score-a.score),[interests,intentions,vibe,answers]);
-  const nav=[{name:"Radar",icon:Compass},{name:"Match lab",icon:Brain},{name:"Blind link",icon:ScanLine},{name:"Side quests",icon:Gamepad2},{name:"Your signals",icon:Heart},{name:"Connections",icon:MessageCircle}];
+  const nav=[
+    {name:"Signal map",icon:Map},{name:"Radar",icon:Compass},{name:"Match lab",icon:Brain},
+    {name:"11:11 transmission",icon:Clock3},{name:"Mystery missions",icon:Gamepad2},
+    {name:"Confession observatory",icon:Eye},{name:"Campus pulse",icon:Activity},
+    {name:"Blind link",icon:ScanLine},{name:"Your signals",icon:Heart},
+    {name:"Reveal room",icon:Fingerprint},{name:"Connections",icon:MessageCircle}
+  ];
   const setAnswer=(key:string,value:string)=>setAnswers(old=>({...old,[key]:value}));
   const sendSignal=(id:string)=>setSignals(old=>old.includes(id)?old.filter(x=>x!==id):[...old,id]);
   const previewMutual=(id:string)=>{if(!mutuals.includes(id))setMutuals(old=>[...old,id]);};
   const current=ranked[0];
   const go=(name:string)=>{setTab(name);setMenu(false);};
-  const headings:Record<string,string>={Radar:"The radar", "Match lab":"Tune your signal","Blind link":"The blind connection","Side quests":"Play your way","Your signals":"Signals in the dark",Connections:"Your connections"};
+  const headings:Record<string,string>={
+    "Signal map":"The signal map",Radar:"The radar","Match lab":"Tune your signal",
+    "11:11 transmission":"The 11:11 transmission","Mystery missions":"Your next side quest",
+    "Confession observatory":"The confession observatory","Campus pulse":"The campus pulse",
+    "Blind link":"The blind connection","Your signals":"Signals in the dark",
+    "Reveal room":"The identity reveal","Connections":"Your connections"
+  };
+  const selectedPerson=PEOPLE.find(p=>p.id===selectedSignal)??PEOPLE[0];
+  const revealPerson=PEOPLE.find(p=>p.id===revealPersonId)??PEOPLE[0];
+  const submitConfession=()=>{
+    const clean=confession.trim().replace(/\\s+/g," ");
+    if(!clean)return;
+    setConfessions(old=>[{id:"LOCAL-"+String(old.length+1),text:clean,tag:"YOUR LOCAL NOTE",replies:0},...old]);
+    setConfession("");
+  };
   return <main className="space-shell mm-engine">
     <aside className={menu?"sidebar open":"sidebar"}>
       <Link href="/" className="brand"><span className="brand-mark"><Orbit size={18}/></span>MYSTERY<span className="brand-light">MATCH</span></Link>
@@ -113,6 +145,59 @@ export default function Space(){
     <section className="space-main">
       <header className="space-topbar"><button className="mobile-menu" onClick={()=>setMenu(!menu)}><Orbit/></button><div><span className="top-kicker">CAMPUS NETWORK / LOCAL PREVIEW</span><h1>{headings[tab]}</h1></div><div className="top-right"><span className="online-status"/> DEMO ENVIRONMENT <span className="top-avatar">M</span></div></header>
       <div className="space-content">
+        {tab==="Signal map"&&<div className="engine-page signal-map-page">
+          <div className="engine-eyebrow"><Map size={14}/> THE CAMPUS CONSTELLATION / ABSTRACT DISCOVERY</div>
+          <h2>Find your kind<br/>of <em>orbit.</em></h2>
+          <p className="engine-lead">Explore a constellation of fictional demo identities. This is an abstract interest map, not a live campus map and never a location tracker.</p>
+          <div className="constellation-layout">
+            <div className="constellation-board" aria-label="Interactive constellation of fictional profiles">
+              <div className="constellation-grid"/><div className="constellation-orbit orbit-a"/><div className="constellation-orbit orbit-b"/>
+              <span className="constellation-label label-nw">CURIOSITY CLUSTER</span><span className="constellation-label label-se">SOCIAL FREQUENCY</span>
+              {PEOPLE.map((p,i)=><button key={p.id} className={"constellation-node node-"+i+(selectedSignal===p.id?" selected":"")} onClick={()=>setSelectedSignal(p.id)} aria-label={"Inspect "+p.alias}><span>{p.symbol}</span><small>{p.alias}</small></button>)}
+              <div className="constellation-center">M/M<br/><small>YOUR ORBIT</small></div>
+            </div>
+            <article className="constellation-dossier"><span className="dossier-label">SIGNAL SELECTED / {selectedPerson.id}</span><div className={"constellation-emblem signal-"+selectedPerson.color}>{selectedPerson.symbol}</div><span className="match-archetype">{selectedPerson.archetype}</span><h3>{selectedPerson.alias}</h3><p>{selectedPerson.bio}</p><div className="match-tags">{selectedPerson.interests.map(x=><span key={x}>{x}</span>)}</div><div className="constellation-clue">CLUE / {selectedPerson.clue}</div><button className="engine-primary" onClick={()=>sendSignal(selectedPerson.id)}>{signals.includes(selectedPerson.id)?"Withdraw signal":"Send a quiet signal"} <Heart size={14}/></button><small>FICTIONAL PROFILE · FRONTEND DEMO</small></article>
+          </div>
+          <div className="engine-note"><ShieldCheck size={17}/><span>Future live maps will visualise shared interests and community clusters only. They will not expose anyone's physical position or movement.</span></div>
+        </div>}
+
+        {tab==="11:11 transmission"&&<div className="engine-page transmission-page">
+          <div className="engine-eyebrow"><Clock3 size={14}/> A SHARED MOMENT / THE DAILY TRANSMISSION</div>
+          <div className="transmission-clock">11<span>:</span>11 <i>PM</i></div>
+          <h2>One question.<br/><em>Many universes.</em></h2>
+          <p className="engine-lead">A daily campus ritual: one thoughtful prompt, answered anonymously. The real version can open opt-in introductions around interesting overlaps.</p>
+          <article className="daily-question"><span>TRANSMISSION 001 / TODAY'S QUESTION</span><h3>What is one thing you wish people understood about you without having to explain it?</h3><textarea maxLength={280} value={transmissionAnswer} onChange={e=>setTransmissionAnswer(e.target.value)} placeholder="Send a thought into the signal…"/><div><small>{transmissionAnswer.length}/280 · SAVED ONLY IN THIS PREVIEW</small><button className="engine-primary" disabled={!transmissionAnswer.trim()} onClick={()=>setTransmissionAnswer("")}>Transmit anonymously <Radio size={14}/></button></div></article>
+          <div className="transmission-ritual"><span>THE RITUAL</span><b>01 / Read the question</b><b>02 / Answer honestly, or pass</b><b>03 / Discover shared themes</b><b>04 / Choose whether to connect</b></div>
+          <div className="engine-note"><LockKeyhole size={17}/><span>This is a local interaction preview. A live transmission needs moderation, abuse prevention, retention limits and privacy-preserving aggregation.</span></div>
+        </div>}
+
+        {tab==="Confession observatory"&&<div className="engine-page observatory-page">
+          <div className="engine-eyebrow"><Eye size={14}/> ANONYMOUS THOUGHTS / HUMAN SIGNALS</div>
+          <h2>Things we<br/>don't always <em>say.</em></h2>
+          <p className="engine-lead">A moderated space for small truths, creative invitations and thoughts that deserve a little company. No names. No targeting. No pile-ons.</p>
+          <div className="confession-compose"><label htmlFor="confession-note">DROP A NOTE INTO THE OBSERVATORY</label><textarea id="confession-note" maxLength={240} value={confession} onChange={e=>setConfession(e.target.value)} placeholder="Something you wish someone on campus knew…"/><div><small>{confession.length}/240 · LOCAL PREVIEW ONLY</small><button className="engine-primary" disabled={!confession.trim()} onClick={submitConfession}>Add to local wall <ArrowRight size={14}/></button></div></div>
+          <div className="observatory-feed">{confessions.map((c,i)=><article className="confession-card" key={c.id}><div><span>ANONYMOUS NOTE / {c.id}</span><span>{c.tag}</span></div><p>“{c.text}”</p><footer><span>✳ {String(c.replies).padStart(2,"0")} thoughtful reactions</span><button onClick={()=>setConfessions(old=>old.map(x=>x.id===c.id?{...x,replies:x.replies+1}:x))}>Leave a kind signal <Heart size={13}/></button></footer></article>)}</div>
+          <div className="engine-note"><ShieldCheck size={17}/><span>Public anonymous posting must not launch without reporting, blocking, human moderation, spam controls and a clear appeals process. Demo notes stay in this page session.</span></div>
+        </div>}
+
+        {tab==="Campus pulse"&&<div className="engine-page pulse-page">
+          <div className="engine-eyebrow"><Activity size={14}/> THE CAMPUS, IN COLLECTIVE MOTION</div>
+          <h2>A campus is<br/>more than <em>buildings.</em></h2>
+          <p className="engine-lead">A privacy-preserving snapshot of shared interests and activities. These numbers are illustrative placeholders, not real campus analytics.</p>
+          <div className="pulse-banner"><span>THIS WEEK / DEMO EDITION</span><strong>Curiosity is having a moment.</strong><p>Students are exploring new hobbies, looking for collaborators and trading ideas.</p></div>
+          <div className="pulse-filters">{["All signals","Create","Play","Learn","Explore"].map(x=><button key={x} className={pulseCategory===x?"active":""} onClick={()=>setPulseCategory(x)}>{x}</button>)}</div>
+          <div className="pulse-grid">{[{name:"Creative energy",count:"28",desc:"People looking to make something",cat:"Create",icon:"✳"},{name:"Game night energy",count:"16",desc:"People looking for a teammate",cat:"Play",icon:"⌁"},{name:"Curious minds",count:"34",desc:"People up for a deep dive",cat:"Learn",icon:"◇"},{name:"Campus explorers",count:"21",desc:"People keen on small adventures",cat:"Explore",icon:"↗"}].filter(x=>pulseCategory==="All signals"||x.cat===pulseCategory).map(x=><article key={x.name}><span>{x.cat.toUpperCase()} / COMMUNITY SIGNAL</span><b>{x.icon}</b><strong>{x.count}</strong><h3>{x.name}</h3><p>{x.desc}</p></article>)}</div>
+          <div className="engine-note"><ShieldCheck size={17}/><span>Real Campus Pulse will only display sufficiently large, aggregated groups. No individual activity, exact location or small-group identity will be exposed.</span></div>
+        </div>}
+
+        {tab==="Reveal room"&&<div className="engine-page reveal-page">
+          <div className="engine-eyebrow"><Fingerprint size={14}/> MUTUAL REVEAL PROTOCOL / TWO YESSES</div>
+          <h2>The mystery<br/>ends <em>together.</em></h2>
+          <p className="engine-lead">A reveal is never a reward for persistence. It is a separate choice, made freely by both people after a mutual connection.</p>
+          <div className="reveal-console"><div className="reveal-console-head"><span>IDENTITY EXCHANGE / SANDBOX</span><span>DEMO ONLY</span></div><label>SELECT A FICTIONAL CONNECTION</label><select value={revealPersonId} onChange={e=>{setRevealPersonId(e.target.value);setRevealSelfConsent(false);setRevealOtherConsent(false)}}>{PEOPLE.map(p=><option value={p.id} key={p.id}>{p.alias}</option>)}</select><div className="reveal-two-consents"><button className={revealSelfConsent?"consent-selected":""} onClick={()=>setRevealSelfConsent(x=>!x)}><span>01 / YOUR CONSENT</span><b>{revealSelfConsent?"YES — I CHOOSE TO REVEAL":"NOT YET — MY CHOICE"}</b><small>Toggle your simulated decision</small></button><button className={revealOtherConsent?"consent-selected":""} onClick={()=>setRevealOtherConsent(x=>!x)}><span>02 / OTHER PERSON'S CONSENT</span><b>{revealOtherConsent?"YES — THEY CHOOSE TO REVEAL":"NOT YET — THEIR CHOICE"}</b><small>Simulated counterpart only</small></button></div><div className={"reveal-outcome "+(revealSelfConsent&&revealOtherConsent?"unlocked":"")}>{revealSelfConsent&&revealOtherConsent?<><span>BOTH YES / DEMO REVEAL</span><strong>{revealPerson.alias}</strong><p>{revealPerson.bio}</p><small>This fictional profile has no real name or contact details. A live reveal would only expose fields explicitly approved by both people.</small></>:<><LockKeyhole size={22}/><b>IDENTITY REMAINS SEALED</b><span>Two independent yeses are required. Either person can change their mind.</span></>}</div></div>
+          <div className="engine-note"><ShieldCheck size={17}/><span>Both consent states are simulated in this browser. Real identity reveal must be enforced by server-side authorization, immutable consent records and revocation rules.</span></div>
+        </div>}
+
         {tab==="Radar"&&<div className="engine-page">
           <div className="engine-welcome"><div><div className="engine-eyebrow"><Radio size={14}/> SIGNAL FOUND / YOUR ORBIT IS ACTIVE</div><h2>People are not<br/><em>puzzle pieces.</em></h2><p>They are whole universes. Start with shared signals, then discover what makes someone unexpectedly interesting.</p></div><div className="radar-graphic"><div className="radar-circle r1"/><div className="radar-circle r2"/><div className="radar-circle r3"/><div className="radar-sweep"/><span>SCAN / 360°</span><i>✳</i></div></div>
           <div className="engine-section-head"><div><span>01 / COMPATIBILITY RADAR</span><h3>Your strongest signals</h3></div><span>DEMO PROFILES · {ranked.length} FILES</span></div>
@@ -124,7 +209,7 @@ export default function Space(){
 
         {tab==="Blind link"&&<div className="engine-page blind-page"><div className="engine-eyebrow"><LockKeyhole size={14}/> BLIND CONNECTION PROTOCOL / 001</div><h2>A connection<br/>without the <em>cover.</em></h2><p className="engine-lead">A guided, anonymous introduction. In the real product, both people must independently opt in before a room is created. This preview walks through a fictional scenario.</p><div className="blind-room"><div className="blind-room-top"><span>ROOM / NO FACE NO NAME</span><span>● SIMULATED</span></div><div className="blind-stage"><div className="blind-avatar">?</div><div className="blind-link-line"><span/><Orbit size={22}/><span/></div><div className="blind-avatar">✳</div></div>{blindStep===0&&<><span className="blind-kicker">AN INVITATION FROM THE UNKNOWN</span><h3>Someone's answers overlap with yours.</h3><p>They chose a similar social pace and share a few interests. Their identity remains sealed. Want to try a five-question room?</p><div className="blind-actions"><button className="engine-secondary" onClick={()=>setBlindStep(3)}>Not now</button><button className="engine-primary" onClick={()=>{setBlindAccepted(true);setBlindStep(1)}}>Accept the room <ArrowRight size={15}/></button></div></>}{blindStep===1&&<><span className="blind-kicker">ROOM OPEN / QUESTION 01</span><h3>What's a tiny thing you could talk about for 20 minutes?</h3><p>In a live version, both participants answer independently and choose what to share.</p><div className="blind-actions"><button className="engine-secondary" onClick={()=>setBlindStep(3)}>Leave room</button><button className="engine-primary" onClick={()=>setBlindStep(2)}>Continue preview <ArrowRight size={15}/></button></div></>}{blindStep===2&&<><span className="blind-kicker">ROOM COMPLETE / DEMO</span><h3>Conversation potential detected.</h3><p>This is where a real service would offer both people the choice to continue anonymously. No identity is revealed automatically.</p><div className="blind-actions"><button className="engine-secondary" onClick={()=>{setBlindStep(0);setBlindAccepted(false)}}>Restart</button><button className="engine-primary" onClick={()=>go("Radar")}>Explore people <ArrowRight size={15}/></button></div></>}{blindStep===3&&<><span className="blind-kicker">ROOM CLOSED</span><h3>No pressure. Your orbit is still yours.</h3><p>You can return to discovery whenever you want.</p><button className="engine-primary" onClick={()=>setBlindStep(0)}>Try again</button></>}</div><div className="engine-note"><ShieldCheck size={17}/><span>Real blind rooms must require two verified, independent opt-ins, block/report controls, and an immediate exit. This preview does not connect two students.</span></div></div>}
 
-        {tab==="Side quests"&&<div className="engine-page quest-page"><div className="engine-eyebrow"><Gamepad2 size={14}/> SIDE QUESTS / CO-OP MODE</div><h2>Do something<br/><em>unexpected.</em></h2><p className="engine-lead">Shared activities create a natural reason to interact. Choose a tiny quest and see the conversation prompt it unlocks.</p><div className="quest-card"><div className="quest-card-top"><span>MINI QUEST / {String(gameIndex+1).padStart(2,"0")}</span><span>SOLO PREVIEW</span></div><div className="quest-symbol">{["⌁","✳","◈"][gameIndex]}</div><h3>{GAME_PROMPTS[gameIndex].q}</h3><div className="quest-choices">{GAME_PROMPTS[gameIndex].a.map((a,i)=><button className={gameChoice===a?"quest-choice picked":"quest-choice"} key={a} onClick={()=>setGameChoice(a)}><span>0{i+1}</span>{a}{gameChoice===a&&<Check size={15}/>}</button>)}</div>{gameChoice&&<div className="quest-result"><Sparkles size={16}/><span>{GAME_PROMPTS[gameIndex].truth}</span></div>}<div className="quest-controls"><button className="engine-secondary" onClick={()=>{setGameIndex(i=>(i+1)%GAME_PROMPTS.length);setGameChoice("")}}><RefreshCw size={14}/> New quest</button><span>XP IS FOR FUN / NO LEADERBOARD YET</span></div></div><div className="quest-types"><div><Users size={17}/><b>CO-OP</b><span>Two-person challenges</span></div><div><Radio size={17}/><b>TRANSMISSIONS</b><span>Anonymous prompt swaps</span></div><div><Zap size={17}/><b>HIDDEN TASKS</b><span>Campus mini missions</span></div></div><div className="engine-note"><LockKeyhole size={17}/><span>These are solo frontend previews. Multiplayer rooms, location-aware quests and moderation will be built with the backend.</span></div></div>}
+        {tab==="Mystery missions"&&<div className="engine-page quest-page"><div className="engine-eyebrow"><Gamepad2 size={14}/> MYSTERY MISSIONS / CO-OP MODE</div><h2>Do something<br/><em>unexpected.</em></h2><p className="engine-lead">Shared activities create a natural reason to interact. Choose a tiny quest and see the conversation prompt it unlocks.</p><div className="quest-card"><div className="quest-card-top"><span>MINI QUEST / {String(gameIndex+1).padStart(2,"0")}</span><span>SOLO PREVIEW</span></div><div className="quest-symbol">{["⌁","✳","◈"][gameIndex]}</div><h3>{GAME_PROMPTS[gameIndex].q}</h3><div className="quest-choices">{GAME_PROMPTS[gameIndex].a.map((a,i)=><button className={gameChoice===a?"quest-choice picked":"quest-choice"} key={a} onClick={()=>setGameChoice(a)}><span>0{i+1}</span>{a}{gameChoice===a&&<Check size={15}/>}</button>)}</div>{gameChoice&&<div className="quest-result"><Sparkles size={16}/><span>{GAME_PROMPTS[gameIndex].truth}</span></div>}<div className="quest-controls"><button className="engine-secondary" onClick={()=>{setGameIndex(i=>(i+1)%GAME_PROMPTS.length);setGameChoice("")}}><RefreshCw size={14}/> New quest</button><span>XP IS FOR FUN / NO LEADERBOARD YET</span></div></div><div className="quest-types"><div><Users size={17}/><b>CO-OP</b><span>Two-person challenges</span></div><div><Radio size={17}/><b>TRANSMISSIONS</b><span>Anonymous prompt swaps</span></div><div><Zap size={17}/><b>HIDDEN TASKS</b><span>Campus mini missions</span></div></div><div className="engine-note"><LockKeyhole size={17}/><span>These are solo frontend previews. Multiplayer rooms, location-aware quests and moderation will be built with the backend.</span></div></div>}
 
         {tab==="Your signals"&&<div className="engine-page"><div className="engine-eyebrow"><Heart size={14}/> OUTGOING SIGNALS / PRIVATE TO YOU</div><h2>You made the<br/><em>first move.</em></h2><p className="engine-lead">These are the mystery files you've signalled. A one-sided signal never opens a conversation.</p><div className="signal-stack">{ranked.filter(p=>signals.includes(p.id)).map(p=><div className="signal-row" key={p.id}><div className={"signal-symbol signal-"+p.color}>{p.symbol}</div><div><b>{p.alias}</b><span>{p.archetype} / {p.id}</span></div><span className="signal-status">WAITING FOR MUTUAL SIGNAL</span><button onClick={()=>sendSignal(p.id)} aria-label="Withdraw signal"><X size={16}/></button></div>)}{signals.length===0&&<div className="engine-empty"><Heart size={24}/><b>No outgoing signals.</b><span>Browse the radar and follow a signal when it feels right.</span><button className="engine-primary" onClick={()=>go("Radar")}>Open radar <ArrowRight size={14}/></button></div>}</div><div className="engine-note"><ShieldCheck size={17}/><span>Signals are saved locally in this demo. No other student receives them.</span></div></div>}
 
