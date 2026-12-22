@@ -91,8 +91,20 @@ export default function Home() {
       <div className="quest-copy"><span className="section-meta">03 / SIDE QUESTS</span><h2>YOUR CAMPUS<br/>HAS <em>LORE.</em></h2><p>Not everything starts with a chat. Decode a clue. Find a hidden campus landmark. Answer a ridiculous question. Collect little moments with people who match your energy.</p><div className="quest-pills"><span>◉ CAMPUS QUESTS</span><span>✳ MINI GAMES</span><span>↗ SECRET ROOMS</span></div><button className="quest-preview" onClick={()=>setFrequency(v=>!v)}>{frequency?"SIGNAL LOCKED — DEMO PREVIEW":"TRY A 5-SECOND VIBE CHECK"} <Zap size={15}/></button>{frequency&&<div className="frequency-result">TRANSMISSION: Would you rather get lost in a new city or find a secret room in your own campus?</div>}</div>
     </section>
 
+    <section className="network-section" id="network">
+      <div className="section-meta"><span>04 / INSIDE THE NETWORK</span><span>MORE THAN A MATCH</span></div>
+      <div className="network-heading"><h2>A WORLD OF<br/><em>WAYS TO CONNECT.</em></h2><p>Not every connection begins with a profile. Sometimes it begins with a question, a strange mission or a thought you thought was yours alone.</p></div>
+      <div className="network-feature-grid">
+        <article className="network-feature feature-map"><span>01 / DISCOVERY</span><b>✳</b><h3>The Signal Map</h3><p>Explore a constellation of shared interests and unexpected people.</p><Link href="/enter">ENTER THE MAP ↗</Link></article>
+        <article className="network-feature feature-time"><span>02 / RITUAL</span><b>11:11</b><h3>The daily transmission</h3><p>One question. A campus full of different answers.</p><Link href="/enter">CATCH THE SIGNAL ↗</Link></article>
+        <article className="network-feature feature-notes"><span>03 / EXPRESSION</span><b>✎</b><h3>The Observatory</h3><p>Anonymous thoughts, creative invitations and small truths.</p><Link href="/enter">READ THE NOTES ↗</Link></article>
+        <article className="network-feature feature-pulse"><span>04 / COMMUNITY</span><b>↗</b><h3>Campus Pulse</h3><p>See what the community is curious about this week.</p><Link href="/enter">FEEL THE PULSE ↗</Link></article>
+        <article className="network-feature feature-reveal"><span>05 / CONSENT</span><b>02</b><h3>The Reveal Room</h3><p>Two independent yeses. One deliberate next step.</p><Link href="/enter">UNDERSTAND THE RULES ↗</Link></article>
+      </div>
+    </section>
+
     <section className="privacy-section" id="privacy">
-      <div className="privacy-heading"><Shield size={22}/><span>04 / THE NON-NEGOTIABLES</span></div><h2>MYSTERY IS A GAME.<br/><em>CONSENT IS NOT.</em></h2>
+      <div className="privacy-heading"><Shield size={22}/><span>05 / THE NON-NEGOTIABLES</span></div><h2>MYSTERY IS A GAME.<br/><em>CONSENT IS NOT.</em></h2>
       <div className="privacy-grid"><div><b>01</b><h3>Alias by default.</h3><p>Your real identity is not public profile material.</p></div><div><b>02</b><h3>Mutual means mutual.</h3><p>No one-sided signal unlocks a private conversation.</p></div><div><b>03</b><h3>Reveal by choice.</h3><p>Both people must explicitly agree before identity reveal.</p></div><div><b>04</b><h3>Exit is always open.</h3><p>Block, report or leave. Safety beats engagement metrics.</p></div></div>
     </section>
 
