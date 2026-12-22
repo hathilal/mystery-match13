@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { ArrowDownRight, ArrowRight, Binary, Eye, LockKeyhole, Radio, Shield, Orbit, Zap } from "lucide-react";
 
