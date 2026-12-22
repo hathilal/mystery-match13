@@ -36,7 +36,7 @@ export async function GET() {
     .in("status",["pending","mutual"]).gt("expires_at",new Date().toISOString())
     .order("created_at",{ascending:false}).limit(1).maybeSingle();
   const { data: queued } = await ctx.admin.from("blind_intro_queue")
-    .select("user_id").eq("user_id",ctx.userId).maybeSingle();
+    .select("user_id").eq("user_id",ctx.userId).gt("created_at",new Date(Date.now()-15*60*1000).toISOString()).maybeSingle();
   if (!pair) return NextResponse.json({state:queued?"waiting":"idle"});
   const isA = pair.user_a === ctx.userId;
   return NextResponse.json({
