@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowDownRight, ArrowRight, AudioLines, Binary, Eye, Fingerprint, LockKeyhole, Radio, ScanLine, Shield, Sparkles, Orbit, Zap } from "lucide-react";
+import { ArrowDownRight, ArrowRight, Binary, Eye, LockKeyhole, Radio, Shield, Orbit, Zap } from "lucide-react";
 
 const files = [
   { id: "01", code: "SUBJECT / 014", title: "The midnight thinker", clue: "Has a playlist for a situation that hasn't happened yet.", tags: ["2 AM theories", "Indie", "Stargazing"], color: "acid" },
