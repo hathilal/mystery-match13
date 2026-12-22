@@ -34,6 +34,7 @@ returns table(pair_id uuid, partner_alias text, pair_status text, prompt text)
 language plpgsql security definer set search_path = public as $$
 declare
   candidate record;
+  existing_pair public.blind_intro_pairs%rowtype;
   created_pair public.blind_intro_pairs%rowtype;
   prompts text[] := array[
     'What is a small thing that made your week unexpectedly better?',
@@ -48,6 +49,18 @@ begin
   update public.blind_intro_pairs set status = 'expired'
     where status in ('pending','mutual') and expires_at < now()
       and (user_a = p_user_id or user_b = p_user_id);
+  select * into existing_pair from public.blind_intro_pairs
+    where status in ('pending','mutual') and expires_at > now()
+      and (user_a = p_user_id or user_b = p_user_id)
+    order by created_at desc limit 1;
+  if existing_pair.id is not null then
+    if existing_pair.user_a = p_user_id then
+      return query select existing_pair.id, existing_pair.alias_b, existing_pair.status, existing_pair.prompt;
+    else
+      return query select existing_pair.id, existing_pair.alias_a, existing_pair.status, existing_pair.prompt;
+    end if;
+    return;
+  end if;
   delete from public.blind_intro_queue where user_id = p_user_id;
 
   select q.user_id, p.alias into candidate
@@ -61,8 +74,8 @@ begin
         and (x.user_a = q.user_id or x.user_b = q.user_id)
     )
   order by q.created_at
-  for update of q skip locked
-  limit 1;
+  limit 1
+  for update of q skip locked;
 
   if candidate.user_id is null then
     insert into public.blind_intro_queue(user_id,campus_domain) values (p_user_id,p_campus_domain)
