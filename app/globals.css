@@ -156,3 +156,57 @@ html{scroll-behavior:smooth}body{background:var(--mm-paper);color:var(--mm-ink);
 .universe-invitation>div>b{font:italic 19px Georgia,serif;font-weight:400}
 .universe-invitation>a{display:flex;align-items:center;gap:9px;white-space:nowrap;color:#aabaff;font:8px 'DM Mono',monospace}
 @media(max-width:600px){.universe-invitation{align-items:flex-start;flex-direction:column;padding:20px}.universe-invitation>div>b{font-size:16px}.universe-invitation>a{white-space:normal}}
+
+/* MYSTERY MATCH — premium editorial art direction */
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap');
+.signal-home{--ink:#211f1d;--paper:#eeeae1;--blue:#8c4038;font-family:'Manrope',sans-serif;background:#eeeae1;color:#211f1d}
+.signal-nav{height:74px;background:#eeeae1;border-color:#d1cbbf;padding-inline:clamp(20px,6vw,90px)}
+.signal-brand{font-family:'Manrope',sans-serif;letter-spacing:.01em}.signal-brand-icon{border-color:#8c4038!important;color:#8c4038!important}
+.signal-nav-links a{font-size:7px;letter-spacing:.13em;color:#716d65}
+.signal-enter{background:#24201e;color:#f4f0e9}
+.signal-hero{background:#24201e;color:#f5f1e9;min-height:700px}
+.hero-grid-lines{opacity:.07}
+.hero-index,.hero-bottomline{color:#aaa195}
+.hero-copy-new h1{font-family:'Manrope',sans-serif;font-weight:600;letter-spacing:-.105em;line-height:.83}
+.hero-copy-new h1 span{font-family:'Instrument Serif',serif;font-style:italic;color:#c3a18c}
+.hero-description{color:#c7c0b5;line-height:2}
+.signal-live{color:#c3a18c}
+.signal-primary{background:#c3a18c;color:#24201e}
+.editorial-stage{filter:saturate(.55)}
+.editorial-paper.paper-back{background:#d8d0c4;color:#24201e;box-shadow:none}
+.editorial-paper.paper-front{background:#f4f0e9;color:#24201e;box-shadow:12px 14px 0 #0002}
+.editorial-card-stamp{color:#8c4038;border-color:#8c4038}
+.editorial-note{background:#f4f0e9;color:#24201e;box-shadow:none}
+.transmission-strip{background:#8c4038;color:#f4f0e9}
+.protocol-section,.archive-section,.network-section,.privacy-section{background:#eeeae1;color:#211f1d}
+.protocol-heading h2,.archive-top h2,.network-heading h2,.privacy-section h2{font-family:'Manrope',sans-serif;font-weight:600;letter-spacing:-.095em}
+.protocol-heading h2 em,.archive-top h2 em,.network-heading h2 em,.privacy-section h2 em{font-family:'Instrument Serif',serif;font-style:italic;color:#8c4038;letter-spacing:-.04em}
+.protocol-grid article,.network-feature{border-color:#d1cbbf;box-shadow:none}
+.protocol-icon{color:#8c4038}
+.protocol-number,.protocol-foot,.section-meta{color:#8c4038}
+.archive-section{background:#e4dfd5}
+.dossier-card{box-shadow:none;border:1px solid #c9c0b4}
+.dossier-top,.dossier-bottom{border-color:#d1cbbf}
+.dossier-symbol{color:#8c4038}
+.side-quest-section{background:#24201e}
+.quest-orbit{filter:saturate(.5)}
+.quest-copy h2{font-family:'Manrope',sans-serif;font-weight:600;letter-spacing:-.09em}
+.quest-copy h2 em{font-family:'Instrument Serif',serif;color:#c3a18c}
+.network-feature{background:#f7f4ed}
+.network-feature>b{color:#8c4038}
+.network-feature a{color:#8c4038;border-color:#c9aaa0}
+.feature-map,.feature-pulse{background:#e6e1d8}
+.feature-time{background:#24201e;border-color:#24201e}
+.feature-time>b,.feature-time a{color:#c3a18c}
+.feature-notes{background:#e6ddd4}
+.feature-reveal{background:#e8e3da}
+.feature-listening{background:#8c4038;color:#fff8ef;border-color:#8c4038}
+.feature-listening>b,.feature-listening a{color:#f2cfc0}
+.feature-listening>span,.feature-listening p{color:#f0d9cf}
+.privacy-grid>div{border-color:#d1cbbf}
+.final-transmission{background:#24201e}
+.final-transmission h2{font-family:'Manrope',sans-serif;font-weight:600;letter-spacing:-.1em}
+.final-transmission h2 em{font-family:'Instrument Serif',serif;color:#c3a18c}
+.signal-footer{background:#1b1918;color:#e9e4db}
+.universe-invitation{background:#24201e}
+@media(max-width:800px){.signal-nav{padding-inline:20px}.signal-nav-links{display:none}.signal-hero{min-height:0}.hero-copy-new h1{font-size:clamp(55px,14vw,80px)}}
