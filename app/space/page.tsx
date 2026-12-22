@@ -6,7 +6,7 @@ import {
   Activity, ArrowRight, ArrowLeft, AudioLines, Brain, Check, ChevronRight,
   Compass, Eye, Fingerprint, Gamepad2, Heart, LockKeyhole, MessageCircle,
   Orbit, Radio, RefreshCw, ScanLine, Send, ShieldCheck, Sparkles, Swords,
-  Users, X, Zap, Map, Clock3
+  Users, X, Zap, Map, Clock3, SlidersHorizontal, CheckCircle2
 } from "lucide-react";
 
 type Person = {
