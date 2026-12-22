@@ -25,6 +25,14 @@ create table if not exists public.blind_intro_message_reports (
   created_at timestamptz not null default now(),
   unique(message_id,reporter_id)
 );
+create table if not exists public.blind_intro_user_blocks (
+  id uuid primary key default gen_random_uuid(),
+  blocker_id uuid not null references auth.users(id) on delete cascade,
+  blocked_id uuid not null references auth.users(id) on delete cascade,
+  created_at timestamptz not null default now(),
+  unique(blocker_id,blocked_id),
+  check(blocker_id <> blocked_id)
+);
 create table if not exists public.blind_intro_blocks (
   id uuid primary key default gen_random_uuid(),
   pair_id uuid not null references public.blind_intro_pairs(id) on delete cascade,
@@ -38,9 +46,11 @@ create table if not exists public.blind_intro_blocks (
 alter table public.blind_intro_messages enable row level security;
 alter table public.blind_intro_message_reports enable row level security;
 alter table public.blind_intro_blocks enable row level security;
+alter table public.blind_intro_user_blocks enable row level security;
 revoke all on public.blind_intro_messages from anon,authenticated;
 revoke all on public.blind_intro_message_reports from anon,authenticated;
 revoke all on public.blind_intro_blocks from anon,authenticated;
+revoke all on public.blind_intro_user_blocks from anon,authenticated;
 
 create or replace function public.guard_blind_intro_message()
 returns trigger language plpgsql security definer set search_path=public as $$
@@ -71,4 +81,5 @@ grant usage on schema public to service_role;
 grant all on public.blind_intro_messages to service_role;
 grant all on public.blind_intro_message_reports to service_role;
 grant all on public.blind_intro_blocks to service_role;
+grant all on public.blind_intro_user_blocks to service_role;
 grant update on public.blind_intro_pairs to service_role;
