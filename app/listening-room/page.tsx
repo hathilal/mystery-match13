@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowUpRight, Check, ChevronRight, CircleHelp, Flag, LockKeyhole, MessageCircle, Radio, Send, ShieldCheck, Sparkles, Users, VolumeX } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Check, ChevronRight, CircleHelp, Flag, LockKeyhole, MessageCircle, Radio, Send, ShieldCheck, Sparkles } from "lucide-react";
 import "./listening.css";
 
 type RoomMessage = { id: string; alias: string; body: string; created_at: string };
