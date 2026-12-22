@@ -26,7 +26,7 @@ export default function Home() {
   return <main className="signal-home">
     <nav className="signal-nav">
       <a className="signal-brand" href="#"><span className="signal-brand-icon"><Orbit size={19}/></span><span>M/M<span className="brand-slash">_</span></span><small>THE CAMPUS EXPERIMENT</small></a>
-      <div className="signal-nav-links"><a href="#protocol">THE PROTOCOL</a><a href="/universe">THE UNIVERSE ↗</a><a href="#network">THE NETWORK</a><a href="#privacy">PRIVACY FIRST</a></div>
+      <div className="signal-nav-links"><a href="#protocol">THE PROTOCOL</a><a href="/universe">THE UNIVERSE ↗</a><a href="/listening-room">LISTENING ROOM ↗</a><a href="#privacy">PRIVACY FIRST</a></div>
       <button className="signal-enter" onClick={enter}>GET ACCESS <ArrowRight size={15}/></button>
     </nav>
 
@@ -100,7 +100,7 @@ export default function Home() {
         <article className="network-feature feature-time"><span>02 / RITUAL</span><b>11:11</b><h3>The daily transmission</h3><p>One question. A campus full of different answers.</p><Link href="/enter">CATCH THE SIGNAL ↗</Link></article>
         <article className="network-feature feature-notes"><span>03 / EXPRESSION</span><b>✎</b><h3>The Observatory</h3><p>Anonymous thoughts, creative invitations and small truths.</p><Link href="/enter">READ THE NOTES ↗</Link></article>
         <article className="network-feature feature-pulse"><span>04 / COMMUNITY</span><b>↗</b><h3>Campus Pulse</h3><p>See what the community is curious about this week.</p><Link href="/enter">FEEL THE PULSE ↗</Link></article>
-        <article className="network-feature feature-reveal"><span>05 / CONSENT</span><b>02</b><h3>The Reveal Room</h3><p>Two independent yeses. One deliberate next step.</p><Link href="/enter">UNDERSTAND THE RULES ↗</Link></article>
+        <article className="network-feature feature-reveal"><span>05 / CONSENT</span><b>02</b><h3>The Reveal Room</h3><p>Two independent yeses. One deliberate next step.</p><Link href="/enter">UNDERSTAND THE RULES ↗</Link></article><article className="network-feature feature-listening"><span>06 / CONVERSATION</span><b>◌</b><h3>The Listening Room</h3><p>Enter as an alias. Talk without exchanging identities.</p><Link href="/listening-room">ENTER A ROOM ↗</Link></article>
       </div>
     </section>
 
