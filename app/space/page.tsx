@@ -81,8 +81,13 @@ export default function Space(){
   const [expandedClue,setExpandedClue]=useState<string|null>(null);
   const [loaded,setLoaded]=useState(false);
   const [selectedSignal,setSelectedSignal]=useState("MM-021");
+  const [mapFilter,setMapFilter]=useState("Everyone");
+  const [mapSort,setMapSort]=useState("closest");
+  const [showMapLabels,setShowMapLabels]=useState(true);
   const [transmissionAnswer,setTransmissionAnswer]=useState("");
   const [transmissionSent,setTransmissionSent]=useState(false);
+  const [transmissionPrompt,setTransmissionPrompt]=useState(0);
+  const [transmissionHistory,setTransmissionHistory]=useState<string[]>([]);
   const [confession,setConfession]=useState("");
   const [confessions,setConfessions]=useState([
     {id:"C-01",text:"I wish there were more people who wanted to make things just for the joy of it.",tag:"CREATIVE LONELINESS",replies:12},
@@ -93,6 +98,11 @@ export default function Space(){
   const [revealSelfConsent,setRevealSelfConsent]=useState(false);
   const [revealOtherConsent,setRevealOtherConsent]=useState(false);
   const [pulseCategory,setPulseCategory]=useState("All signals");
+  const [missionId,setMissionId]=useState(0);
+  const [missionPhase,setMissionPhase]=useState(0);
+  const [missionChoice,setMissionChoice]=useState("");
+  const [missionPartnerChoice,setMissionPartnerChoice]=useState("");
+  const [missionComplete,setMissionComplete]=useState(false);
 
   useEffect(()=>{
     try{
