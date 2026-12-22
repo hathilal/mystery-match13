@@ -1,0 +1,31 @@
+"use client";
+
+import Link from "next/link";
+import { useCallback,useEffect,useState } from "react";
+import { ArrowLeft,ArrowUpRight,Compass,LockKeyhole,MessageCircle,ShieldCheck,Sparkles,Users } from "lucide-react";
+import "./unknown-table.css";
+
+type Intro={state:"idle"|"waiting"|"matched"|"mutual";pairId?:string;partnerAlias?:string;prompt?:string;acceptedByMe?:boolean;acceptedByPartner?:boolean;expiresAt?:string};
+export default function UnknownTablePage(){
+ const [intro,setIntro]=useState<Intro>({state:"idle"});
+ const [busy,setBusy]=useState(false);
+ const [error,setError]=useState("");
+ const [notice,setNotice]=useState("");
+ const refresh=useCallback(async()=>{try{const r=await fetch("/api/introductions",{cache:"no-store"});const d=await r.json();if(r.ok)setIntro(d);else setError(d.error||"Could not check your introduction.");}catch{setError("Connection interrupted. Try again.");}},[]);
+ useEffect(()=>{void refresh();const timer=window.setInterval(()=>void refresh(),4000);return()=>window.clearInterval(timer);},[refresh]);
+ async function act(action:"join"|"leave"|"accept"){
+  setBusy(true);setError("");setNotice("");
+  try{const r=await fetch("/api/introductions",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,pairId:intro.pairId})});const d=await r.json();if(!r.ok)throw new Error(d.error||"Action failed.");if(action==="leave")setIntro({state:"idle"});else await refresh();if(action==="accept")setNotice("Your choice is recorded. The introduction unlocks only when both people accept.");}
+  catch(e){setError(e instanceof Error?e.message:"Something went wrong.");}finally{setBusy(false);}
+ }
+ return <main className="ut-page"><nav className="ut-nav"><Link href="/listening-room"><ArrowLeft size={15}/> LISTENING ROOM</Link><span>M/M — THE UNKNOWN TABLE</span><Link href="/universe">THE UNIVERSE <ArrowUpRight size={14}/></Link></nav>
+ <header className="ut-hero"><div className="ut-kicker"><Compass size={14}/> A BLIND INTRODUCTION / SAME CAMPUS</div><div className="ut-hero-grid"><div><h1>MEET SOMEONE<br/>YOU <em>haven’t</em><br/>MET YET.</h1><p>No photos. No follower counts. No profile shopping. Just two students, one thoughtful prompt, and the choice to see whether a conversation deserves to happen.</p><div className="ut-trust"><LockKeyhole size={15}/> YOUR IDENTITY STAYS HIDDEN FROM YOUR MATCH.</div></div><div className="ut-art"><div className="ut-orbit one"/><div className="ut-orbit two"/><div className="ut-seal"><Users size={28}/><span>UNKNOWN<br/>BY DESIGN</span></div><small>AN INTRODUCTION, NOT A PROMISE.</small></div></div></header>
+ <section className="ut-stage"><div className="ut-stage-label">01 / YOUR NEXT CONVERSATION</div><div className="ut-panel"><div className="ut-panel-top"><span>THE MATCHING DESK</span><span>OPT-IN ONLY · CAMPUS VERIFIED</span></div>
+ {intro.state==="idle"&&<div className="ut-state"><div className="ut-symbol"><Sparkles size={25}/></div><h2>Someone interesting is still a stranger.</h2><p>Enter the queue when you feel like meeting someone new. We pair you with one available verified student from your campus. No one is notified that you are waiting.</p><button disabled={busy} onClick={()=>void act("join")}>{busy?"ENTERING…":"FIND ME A STRANGER"} <ArrowUpRight size={15}/></button><small>YOU CAN LEAVE THE QUEUE AT ANY TIME.</small></div>}
+ {intro.state==="waiting"&&<div className="ut-state"><div className="ut-pulse"><span/><span/><span/></div><h2>Your next conversation is out there.</h2><p>You are in the campus queue. We are waiting for another student to opt in. Keep this page open; the match check refreshes automatically.</p><div className="ut-waiting">SEARCHING YOUR CAMPUS <i/></div><button className="ut-secondary" disabled={busy} onClick={()=>void act("leave")}>LEAVE THE QUEUE</button></div>}
+ {intro.state==="matched"&&<div className="ut-state"><div className="ut-symbol"><MessageCircle size={25}/></div><div className="ut-match-kicker">A STRANGER HAS ENTERED THE ROOM</div><h2>Meet <em>{intro.partnerAlias}</em>.</h2><p className="ut-prompt-label">YOUR SHARED FIRST QUESTION</p><blockquote>“{intro.prompt}”</blockquote><p>Accept if you are comfortable starting a private, pseudonymous introduction. Your match must independently accept too. Until then, neither person can message the other.</p><div className="ut-actions"><button disabled={busy||intro.acceptedByMe} onClick={()=>void act("accept")}>{intro.acceptedByMe?"YOU ACCEPTED":"ACCEPT INTRODUCTION"} <ArrowUpRight size={15}/></button><button className="ut-secondary" disabled={busy} onClick={()=>void act("leave")}>PASS & LEAVE</button></div><small>{intro.acceptedByMe?"YOUR CHOICE IS IN. WAITING FOR THEIR DECISION.":"NO PRESSURE. PASSING IS PRIVATE."}</small></div>}
+ {intro.state==="mutual"&&<div className="ut-state"><div className="ut-symbol"><ShieldCheck size={25}/></div><div className="ut-match-kicker">TWO YESes. ONE OPEN DOOR.</div><h2>You both chose to meet.</h2><p>Your introduction with <em>{intro.partnerAlias}</em> has been mutually accepted. This first release confirms mutual interest; private messaging is the next implementation step and is not enabled yet.</p><blockquote>“{intro.prompt}”</blockquote><button className="ut-secondary" disabled={busy} onClick={()=>void act("leave")}>CLOSE INTRODUCTION</button></div>}
+ {error&&<p className="ut-error">{error}</p>}{notice&&<p className="ut-notice">{notice}</p>}
+ </div><aside className="ut-rules"><div><LockKeyhole size={16}/><b>01 / PRIVATE BY DEFAULT</b><p>Only your alias is shared with a potential match. No profile, email or student ID is shown.</p></div><div><ShieldCheck size={16}/><b>02 / TWO YESes</b><p>A match is not a conversation until both students independently accept.</p></div><div><Users size={16}/><b>03 / ONE AT A TIME</b><p>One active introduction per student. No public popularity score or swipe pile.</p></div></aside></section>
+ <footer className="ut-footer"><span>ANONYMITY BETWEEN STUDENTS. ACCOUNTABILITY TO THE PLATFORM.</span><p>Matching is based on availability, not a claim of compatibility. Be respectful, do not share identifying information, and leave whenever you want.</p><Link href="/listening-room">BACK TO THE LISTENING ROOM <ArrowUpRight size={14}/></Link></footer></main>;
+}
