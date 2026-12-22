@@ -77,7 +77,7 @@ export async function POST(request: Request) {
     const isA=pair.user_a===ctx.userId;
     const update=isA?{accepted_a:true}:{accepted_b:true};
     const both=(isA?true:pair.accepted_a)&&(isA?pair.accepted_b:true);
-    const {error}=await ctx.admin.from("blind_intro_pairs").update({...update,status:both?"mutual":"pending"}).eq("id",pair.id);
+    const {error}=await ctx.admin.from("blind_intro_pairs").update({...update,status:both?"mutual":"pending",...(both?{expires_at:new Date(Date.now()+7*24*60*60*1000).toISOString()}:{})}).eq("id",pair.id);
     if(error) return NextResponse.json({error:"Could not confirm the introduction."},{status:500});
     return NextResponse.json({state:both?"mutual":"matched"});
   }
