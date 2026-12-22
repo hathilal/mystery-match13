@@ -26,7 +26,7 @@ export default function Home() {
   return <main className="signal-home">
     <nav className="signal-nav">
       <a className="signal-brand" href="#"><span className="signal-brand-icon"><Orbit size={19}/></span><span>M/M<span className="brand-slash">_</span></span><small>THE CAMPUS EXPERIMENT</small></a>
-      <div className="signal-nav-links"><a href="#protocol">THE PROTOCOL</a><a href="#archive">THE ARCHIVE</a><a href="#privacy">PRIVACY FIRST</a></div>
+      <div className="signal-nav-links"><a href="#protocol">THE PROTOCOL</a><a href="#network">THE NETWORK</a><a href="#privacy">PRIVACY FIRST</a></div>
       <button className="signal-enter" onClick={enter}>GET ACCESS <ArrowRight size={15}/></button>
     </nav>
 
